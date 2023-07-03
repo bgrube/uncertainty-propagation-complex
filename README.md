@@ -1,1 +1,1 @@
-# uncertainty-propagation-complex
+Note about linear uncertainty propagation for complex functions.
