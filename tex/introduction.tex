@@ -1,4 +1,73 @@
 \section{Introduction}%
 \label{sec:introduction}
 
-\blindtext
+\subsection{The real-valued case}
+\label{sec:intro_real_valued}
+
+A common problem in data analysis is that one wants to estimate value
+and uncertainty of a function based on given estimates for value and
+uncertainty of a random variable that this function depends on.
+Assume we have an $m$-dimensional vector-valued function
+$\vec{y}(\vec{x}) = \rBrk{y_1(\vec{x}), \ldots, y_m(\vec{x})}^T$,
+where $\vec{x} = \rBrk{x_1, \ldots, x_n}^T$ is a vector of
+$n$~real-valued random variables with known expectation values
+$\exptVal{\vec{x}} = \vec{\mu} = \rBrk{\mu_1, \ldots, \mu_n}^T$ and
+known covariance-matrix elements $\rBrk{\covMatSym_{\!x}}_{i j} =
+\cov{x_i, x_j}$.  To estimate the expectation value
+$\exptVal{\vec{y}(\vec{x})}$ and the covariance
+matrix~$\covMatSym_{\!y}$ of the function value we
+Taylor-expand~$\vec{y}(\vec{x})$ about~$\vec{\mu}$ up to first
+order,\footnote{This formalism can be generalized to higher orders.
+However, this requires that one knows the corresponding higher moments
+of~$\vec{x}$.} \ie
+\begin{equation}
+  \label{eq:func_taylor}
+  \vec{y}(\vec{x})
+  \approx \vec{y}(\vec{\mu}) + \evalAt{\mathbf{J}}{\vec{x} = \vec{\mu}} (\vec{x} - \vec{\mu}).
+\end{equation}
+Here, $\mathbf{J}$~is the $\mathbb{R}^{m \times n}$ Jacobian matrix of
+$\vec{y}(\vec{x})$, \ie
+\begin{equation}
+  \mathbf{J}
+  = \begin{pmatrix}
+    \pd{y_1}{x_1} & \ldots & \pd{y_1}{x_n} \\
+    \vdots        &        & \vdots \\
+    \pd{y_m}{x_1} & \ldots & \pd{y_m}{x_n}
+  \end{pmatrix}.
+\end{equation}
+
+Taking the expectation value of \cref{eq:func_taylor}, we see that
+\begin{equation}
+  \label{eq:func_expt_val}
+  \exptVal{\vec{y}(\vec{x})}
+  \approx \vec{y}(\vec{\mu})
+\end{equation}
+because $\exptVal{\vec{x} - \vec{\mu}} = 0$ by definition.  This means
+we can write \cref{eq:func_taylor} as
+\begin{equation}
+  y_i - \exptVal{\vec{y}_i}
+  \approx \sum_{k = 1}^n \EvalAt[1]{(\mathbf{J})_{i k}}{\vec{x} = \vec{\mu}} (x_k - \mu_k)
+  = \sum_{k = 1}^n \EvalAt[3]{\dpd{y_i}{x_k}}{\vec{x} = \vec{\mu}} (x_k - \mu_k),
+\end{equation}
+where we have switched to component notation.
+
+Using the above and the definition of the covariance, we get
+\begin{align}
+  (\mathbf{V}_{\!y})_{i j}
+  = \cov[1]{y_i, y_j}
+  ={}& \exptVal[2]{\rBrk[1]{y_i - \exptVal[1]{\vec{y}_i}} \rBrk[1]{y_j - \exptVal[1]{\vec{y}_j}}} \notag \\
+  \approx{}& \sum_{k = 1}^n \sum_{l = 1}^n
+  \EvalAt[3]{\dpd{y_i}{x_k}}{\vec{x} = \vec{\mu}}\,
+  \dUnderbrace{\exptVal[2]{\rBrk[1]{x_k - \mu_k} \rBrk[1]{x_l - \mu_l}}}{= \cov{x_k, x_l} = (\mathbf{V}_{\!x})_{k l}}\,
+  \EvalAt[3]{\dpd{y_j}{x_l}}{\vec{x} = \vec{\mu}} \notag \\
+  ={}& \sum_{k = 1}^n \sum_{l = 1}^n
+  \EvalAt[1]{(\mathbf{J})_{i k}}{\vec{x} = \vec{\mu}}\,
+  (\mathbf{V}_{\!x})_{k l}\,
+  \EvalAt[1]{(\mathbf{J})_{j l}}{\vec{x} = \vec{\mu}}.
+\end{align}
+Hence, linear uncertainty propagation is expressed by the matrix equation
+\begin{equation}
+  \label{eq:uncert_prop}
+  \mathbf{V}_{\!y}
+  \approx \EvalAt[1]{\mathbf{J}}{\vec{x} = \vec{\mu}}\, \mathbf{V}_{\!x}\, \EvalAt[1]{\mathbf{J}^T}{\vec{x} = \vec{\mu}}.
+\end{equation}
