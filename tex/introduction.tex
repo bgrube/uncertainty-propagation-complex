@@ -16,17 +16,17 @@ expectation values $\exptVal{\vect{x}} = \vect{\upmu} = \rBrk{\mu_1,
 \ldots, \mu_n}^T$ and known covariance-matrix elements
 $\rBrk{\covMatSym_{\!\vect{x}}}_{i j} = \cov{x_i, x_j}$.  To estimate
 the expectation value $\exptVal{\vect{y}(\vect{x})}$ and the
-covariance matrix~$\covMatSym_{\!\vect{y}}$ of the function value we
-Taylor-expand~$\vect{y}(\vect{x})$ about~$\vect{\upmu}$ up to first
-order,\footnote{This formalism can be generalized to higher orders.
-However, this requires that one knows the corresponding higher moments
-of~$\vect{x}$.} \ie
+covariance matrix~$\covMatSym_{\!\vect{y}} \in \mathbb{R}^{m \times
+m}$ of the function value, we Taylor-expand~$\vect{y}(\vect{x})$
+about~$\vect{\upmu}$ up to first order,\footnote{This formalism can be
+generalized to higher orders.  However, this requires that one knows
+the corresponding higher moments of~$\vect{x}$.} \ie
 \begin{equation}
   \label{eq:func_taylor}
   \vect{y}(\vect{x})
   \approx \vect{y}(\vect{\upmu}) + \evalAt{\mat{J}}{\vect{x} = \vect{\upmu}} (\vect{x} - \vect{\upmu}).
 \end{equation}
-Here, $\mat{J}$~is the $\mathbb{R}^{m \times n}$ Jacobian matrix of
+Here, $\mat{J}$~is the Jacobian matrix of
 $\vect{y}(\vect{x})$, \ie
 \begin{equation}
   \mat{J}
@@ -34,7 +34,7 @@ $\vect{y}(\vect{x})$, \ie
     \pd{y_1}{x_1} & \cdots & \pd{y_1}{x_n} \\
     \vdots        &        & \vdots \\
     \pd{y_m}{x_1} & \cdots & \pd{y_m}{x_n}
-  \end{pmatrix}.
+  \end{pmatrix} \in \mathbb{R}^{m \times n}.
 \end{equation}
 
 Taking the expectation value of \cref{eq:func_taylor}, we see that
@@ -75,3 +75,153 @@ function $\vect{y}(\vect{x})$ is expressed by the matrix equation
     \approx \EvalAt[1]{\mat{J}}{\vect{x} = \vect{\upmu}}\, \covMatSym_{\!\vect{x}}\, \EvalAt[1]{\mat{J}^T}{\vect{x} = \vect{\upmu}}
   }\;.
 \end{equation}
+
+
+\subsection{The complex-valued case}
+\label{sec:intro_complex_valued}
+
+In some analysis problems, such as moment analyses (see \eg\
+\refCite{Grube:2023}) or partial-wave analyses, the random variables,
+\eg moments or amplitudes, are complex-valued.  This means we want to
+perform uncertainty propagation for a function $\vect{f}: \mathbb{C}^n
+\mapsto \mathbb{C}^m$, \ie $\vect{f}(\vect{z}) = \rBrk{f_1(\vect{z}),
+\ldots, f_m(\vect{z})}^T$, with the random vector $\vect{z} =
+\rBrk{z_1, \ldots, z_n}^T \in \mathbb{C}^n$.
+
+Since the probability density function (PDF) of a complex-valued
+random vector is given by the joint PDF of its real and imaginary
+parts, in commonly used approaches, the uncertainty propagation is
+reduced to the real-valued case discussed in
+\cref{sec:intro_real_valued} by treating the real and imaginary parts
+separately, \ie by writing $\vect{f}(\vect{z}) = \vect{u}(\vect{x},
+\vect{y}) + \imag \vect{v}(\vect{x}, \vect{y})$ with $\vect{z} =
+\vect{x} + \imag \vect{y}$.  Here, $\vect{u}, \vect{v}:
+\mathbb{R}^{2n} \mapsto R^m$ and $\vect{x}, \vect{y} \in
+\mathbb{R}^n$.  One possible scheme is to construct a composite random
+vector by stacking the real and imaginary parts of~\vect{z} on top of
+each other (see \eg\ \refCite{wikipedia:ComplexRandomVector}):
+\begin{equation}
+  \underaccent{\tilde}{\vect{z}}
+  \equiv \begin{pmatrix}
+    \vect{x} \\
+    \vect{y}
+  \end{pmatrix} \in \mathbb{R}^{2n}.
+\end{equation}
+Consequently, the covariance matrix of
+$\underaccent{\tilde}{\vect{z}}$ as the following block
+structure:\footnote{An alternative scheme is discussed, for example,
+in \refCite{Hall:2004}.  In this scheme, the covariance matrix is
+built from $\mathbb{R}^{2 \times 2}$ submatrices that represent the
+covariance matrix of the real and imaginary parts of the individual
+components of~$\vect{z}$.  This scheme is advantageous if one wants to
+employ the matrix representation of complex
+numbers~\cite{wikipedia:ComplexNumberMatrix}.}
+\begin{equation}
+  \label{eq:cov_composite}
+  \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}
+  = \begin{pmatrix*}[l]
+    \covMatSym_{\!\vect{x x}}   & \covMatSym_{\!\vect{x y}} \\
+    \covMatSym_{\!\vect{x y}}^T & \covMatSym_{\!\vect{y y}}
+  \end{pmatrix*} \in \mathbb{R}^{2n \times 2n}.
+\end{equation}
+Here,
+\begin{align}
+  \label{eq:cov_ReRe}
+  \covMatSym_{\!\vect{x x}}
+  ={}& \exptVal[2]{\rBrk[1]{\vect{x} - \exptVal[0]{\vect{x}}}\, \rBrk[1]{\vect{x} - \exptVal[0]{\vect{x}}}^T}
+  \\
+  \label{eq:cov_ImIm}
+  \covMatSym_{\!\vect{y y}}
+  ={}& \exptVal[2]{\rBrk[1]{\vect{y} - \exptVal[0]{\vect{y}}}\, \rBrk[1]{\vect{y} - \exptVal[0]{\vect{y}}}^T}
+  \\
+  \label{eq:cov_ReIm}
+  \covMatSym_{\!\vect{x y}}
+  ={}& \exptVal[2]{\rBrk[1]{\vect{x} - \exptVal[0]{\vect{x}}}\, \rBrk[1]{\vect{y} - \exptVal[0]{\vect{y}}}^T}
+  = \covMatSym_{\!\vect{y x}}^T
+\end{align}
+are the covariance matrices of the real parts and imaginary parts.
+
+To apply \cref{eq:uncert_prop} we need to define the corresponding
+composite Jacobian matrix~$\underaccent{\tilde}{\mat{J}}$, which has a
+similar block structure, \ie
+\begin{equation}
+  \label{eq:jacobian_composite}
+  \underaccent{\tilde}{\mat{J}}
+  = \begin{pmatrix*}[l]
+    \mat{J}_{\vect{u x}} & \mat{J}_{\vect{u y}} \\
+    \mat{J}_{\vect{v x}} & \mat{J}_{\vect{v y}}
+  \end{pmatrix*} \in \mathbb{R}^{2m \times 2n}
+\end{equation}
+with
+\begin{align}
+  \label{eq:jacobian_ReRe_ImIm}
+  \mat{J}_{\!\vect{u x}}
+  ={}& \dpd{\vect{u}}{\vect{x}}
+  = \begin{pmatrix}
+    \pd{u_1}{x_1} & \cdots & \pd{u_1}{x_n} \\
+    \vdots        &        & \vdots \\
+    \pd{u_m}{x_1} & \cdots & \pd{u_m}{x_n}
+  \end{pmatrix}
+  \qquad&
+  \mat{J}_{\!\vect{v y}}
+  ={}& \dpd{\vect{v}}{\vect{y}}
+  = \begin{pmatrix}
+    \pd{v_1}{y_1} & \cdots & \pd{v_1}{y_n} \\
+    \vdots        &        & \vdots \\
+    \pd{v_m}{y_1} & \cdots & \pd{v_m}{y_n}
+  \end{pmatrix}
+  \\[2ex]
+  \label{eq:jacobian_ReIm}
+  \mat{J}_{\!\vect{u y}}
+  ={}& \dpd{\vect{u}}{\vect{y}}
+  = \begin{pmatrix}
+    \pd{u_1}{y_1} & \cdots & \pd{u_1}{y_n} \\
+    \vdots        &        & \vdots \\
+    \pd{u_m}{y_1} & \cdots & \pd{u_m}{y_n}
+  \end{pmatrix}
+  \quad&
+  \mat{J}_{\!\vect{v x}}
+  ={}& \dpd{\vect{v}}{\vect{x}}
+  = \begin{pmatrix}
+    \pd{v_1}{x_1} & \cdots & \pd{v_1}{x_n} \\
+    \vdots        &        & \vdots \\
+    \pd{v_m}{x_1} & \cdots & \pd{v_m}{x_n}
+  \end{pmatrix}
+\end{align}
+
+Inserting \cref{eq:cov_composite,eq:jacobian_composite} into
+\cref{eq:uncert_prop}, \ie
+\begin{equation}
+  \label{eq:uncert_prop_composite}
+  \underaccent{\tilde}{\covMatSym}_{\!\vect{f}}
+  \approx \EvalAt[1]{\underaccent{\tilde}{\mat{J}}}{\vect{z} = \vect{\upmu}}\,
+  \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}\,
+  \EvalAt[1]{\underaccent{\tilde}{\mat{J}}^T}{\vect{z} = \vect{\upmu}}
+  \in \mathbb{R}^{2m \times 2m},
+\end{equation}
+we get the covariance matrix of the composite vector of function
+values
+\begin{equation}
+  \underaccent{\tilde}{\vect{f}}
+  = \begin{pmatrix}
+    \vect{u}(\vect{x}, \vect{y}) \\
+    \vect{v}(\vect{x}, \vect{y})
+  \end{pmatrix} \in \mathbb{R}^{2m}.
+\end{equation}
+$\underaccent{\tilde}{\covMatSym}_{\!\vect{f}}$~has a block structure
+analogous to the one
+of~$\underaccent{\tilde}{\covMatSym}_{\!\vect{z}}$ given in
+\crefrange{eq:cov_composite}{eq:cov_ReIm} and contains the complete
+information about the uncertainties and correlations of all real and
+imaginary parts of the function values.
+
+Although the above approach is straight forward, in practice it
+quickly becomes very cumbersome.  The main reason for this is that the
+calculation of the composite Jacobian matrix using
+\crefrange{eq:jacobian_composite}{eq:jacobian_ReIm} can become quite
+involved already for rather simple expressions.  However, there is an
+approach called Wirtinger calculus\footnote{Sometimes, this approach
+is also referred to as
+$\mathbb{CR}$-calculus.}~\cite{wikipedia:WirtingerCalculus,Wirtinger:1927}
+that overcomes this issue and makes the calculation of the Jacobian
+matrix as easy as for the real-valued case.
