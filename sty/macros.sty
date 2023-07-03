@@ -88,10 +88,8 @@
 % ------------------------------------------------------------------------------
 % math symbols
 \newcommand*{\imag}{\ensuremath{\mathbbmsl{i}}}  % alternatives: \Complex{I,J}, \ii, \jj, or \{i,j}math
-\DeclareMathOperator{\trace}{tr}
-\DeclareMathOperator{\diag}{diag}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\newcommand*{\tr}{\trace\!}  % trace
+\newcommand*{\vect}[1]{\ensuremath{\bm{\mathrm{#1}}}}  % vector: bold-face upright; use upgreek macros for greek letters
+\newcommand*{\mat}[1]{\ensuremath{\vect{#1}}}          % matrix: same as vector
 \newcommand*{\chisq}{\ensuremath{\chi^2}\xspace}
 % overwrite amsmath's definition of real and imag part
 % alternatively the "physics" package could be used
@@ -133,13 +131,17 @@
 
 % ------------------------------------------------------------------------------
 % math operators
-\DeclareMathOperator{\exptValSym}{E}  % expectation value
+\DeclareMathOperator{\trace}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator*{\argmax}{arg\,max}
+% \newcommand*{\tr}{\trace\!}  % trace
+\DeclareMathOperator{\exptValSym}{E}    % expectation value
 \newcommand*{\exptVal}[2][]{\exptValSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\DeclareMathOperator{\varSym}{V}  % variance
+\DeclareMathOperator{\varSym}{V}        % variance
 \newcommand*{\var}[2][]{\varSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\DeclareMathOperator{\covSym}{cov}  % covariance
+\DeclareMathOperator{\covSym}{cov}      % covariance
 \newcommand*{\cov}[2][]{\covSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\newcommand*{\covMatSym}{\mathbf{V}}  % covariance matrix
+\newcommand*{\covMatSym}{\mat{V}}       % covariance matrix
 \newcommand*{\covMat}[2][]{\covMatSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
 \DeclareMathOperator{\grad}{grad}       % gradient
 \newcommand*{\gradient}{\vec{\nabla}}
