@@ -1,0 +1,41 @@
+\section{Uncertainty propagation using Wirtinger calculus}%
+\label{sec:wirtinger}
+
+Unfortunately, I was not able to find a derivation of uncertainty
+propagation using Wirtinger calculus.  However, most of the
+ingredients can be found in \refsCite{Kreutz-Delgado:2009,Adali:2014}.
+
+
+\subsection{The Wirtinger derivative}
+\label{sec:wirtinger_derivative}
+
+In complex analysis, the derivative of a scalar function $f:
+\mathbb{C} \mapsto \mathbb{C}$ at a point $z_0 \in \mathbb{C}$ is
+defined analogous to the real-valued case (see \eg\
+\refCite{wikipedia:HolomorphicFunction}), \ie
+\begin{equation}
+  \EvalAt[3]{\dod{f}{z}}{z_0}
+  \equiv \lim_{z \to z_0} \frac{f(z) - f(z_0)}{z - z_0}.
+\end{equation}
+Note that all involved quantities are in general complex-valued.  A
+function is \emph{complex differentiable} at~$z_0$ if the limit
+converges to the same value independent of the path $z \to z_0$ in the
+complex plane.  Note that this existence condition is much stricter
+than the one for the real derivative.  If a function is complex
+differentiable at every point of an open set~$D$ then it is
+\emph{holomorphic} on~$D$.
+
+We can relate the complex derivative to the real derivative by writing
+the function as $f(z) = f(x + \imag y) = u(x, y) + \imag v(x, y)$ with
+$u, v: \mathbb{R}^2 \mapsto \mathbb{R}$.  If $f$~is holomorphic, the
+partial derivatives of the real functions~$u$ and~$v$ satisfy the
+Cauchy-Riemann conditions, \ie
+\begin{equation}
+  \dpd{u}{x} = \dpd{v}{y}
+  \quad\text{and}\quad
+  \dpd{u}{y} = -\dpd{v}{x}.
+\end{equation}
+Consequently, for a function to be complex differentiable it is
+necessary but not sufficient that the function is real differentiable,
+\ie that partial derivatives $\pdslash{u}{x}$, $\pdslash{u}{y}$,
+$\pdslash{v}{x}$, and $\pdslash{v}{y}$ exist.
