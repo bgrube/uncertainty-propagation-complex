@@ -94,13 +94,64 @@ random vector is given by the joint PDF of its real and imaginary
 parts, in commonly used approaches, the uncertainty propagation is
 reduced to the real-valued case discussed in
 \cref{sec:intro_real_valued} by treating the real and imaginary parts
-separately, \ie by writing $\vect{f}(\vect{z}) = \vect{u}(\vect{x},
-\vect{y}) + \imag \vect{v}(\vect{x}, \vect{y})$ with $\vect{z} =
-\vect{x} + \imag \vect{y}$.  Here, $\vect{u}, \vect{v}:
+separately, \ie by writing $\vect{f}(\vect{z}) = \vect{f}(\vect{x} +
+\imag \vect{y}) = \vect{u}(\vect{x}, \vect{y}) + \imag
+\vect{v}(\vect{x}, \vect{y})$.  Here, $\vect{u}, \vect{v}:
 \mathbb{R}^{2n} \mapsto R^m$ and $\vect{x}, \vect{y} \in
-\mathbb{R}^n$.  One possible scheme is to construct a composite random
-vector by stacking the real and imaginary parts of~\vect{z} on top of
-each other (see \eg\ \refCite{wikipedia:ComplexRandomVector}):
+\mathbb{R}^n$.
+
+The total differential of $\vect{f}(\vect{z})$ can be written in terms
+of the partial derivatives of the real and imaginary parts
+of~$\vect{f}$ \wrt the real and imaginary parts of~$\vect{z}$, \ie
+\begin{equation}
+  \label{eq:differential_comp_dim}
+  \dif{\vect{f}}(\vect{x} + \imag \vect{y})
+  = \rBrk[3]{\dpd{\vect{u}}{\vect{x}} + \imag \dpd{\vect{v}}{\vect{x}}}\, \dif{\vect{x}}
+  + \rBrk[3]{\dpd{\vect{u}}{\vect{y}} + \imag \dpd{\vect{v}}{\vect{y}}}\, \dif{\vect{y}}.
+\end{equation}
+Here,
+\begin{align}
+  \label{eq:jacobian_ReRe_ImRe}
+  \dpd{\vect{u}}{\vect{x}}
+  ={}& \mat{J}_{\!\vect{u x}}
+  = \begin{pmatrix}
+    \pd{u_1}{x_1} & \cdots & \pd{u_1}{x_n} \\
+    \vdots        &        & \vdots \\
+    \pd{u_m}{x_1} & \cdots & \pd{u_m}{x_n}
+  \end{pmatrix} \in \mathbb{R}^{m \times n}
+  \qquad&
+  \dpd{\vect{v}}{\vect{x}}
+  ={}& \mat{J}_{\!\vect{v x}}
+  = \begin{pmatrix}
+    \pd{v_1}{x_1} & \cdots & \pd{v_1}{x_n} \\
+    \vdots        &        & \vdots \\
+    \pd{v_m}{x_1} & \cdots & \pd{v_m}{x_n}
+  \end{pmatrix} \in \mathbb{R}^{m \times n}
+  \\[2ex]
+  \label{eq:jacobian_ReIm_ImIm}
+  \dpd{\vect{u}}{\vect{y}}
+  ={}& \mat{J}_{\!\vect{u y}}
+  = \begin{pmatrix}
+    \pd{u_1}{y_1} & \cdots & \pd{u_1}{y_n} \\
+    \vdots        &        & \vdots \\
+    \pd{u_m}{y_1} & \cdots & \pd{u_m}{y_n}
+  \end{pmatrix} \in \mathbb{R}^{m \times n}
+  \quad&
+  \dpd{\vect{v}}{\vect{y}}
+  ={}& \mat{J}_{\!\vect{v y}}
+  = \begin{pmatrix}
+    \pd{v_1}{y_1} & \cdots & \pd{v_1}{y_n} \\
+    \vdots        &        & \vdots \\
+    \pd{v_m}{y_1} & \cdots & \pd{v_m}{y_n}
+  \end{pmatrix} \in \mathbb{R}^{m \times n}
+\end{align}
+are the Jacobian matrices of~$\vect{u}$ and~$\vect{v}$ \wrt~$\vect{x}$
+and~$\vect{y}$.
+
+One possible scheme to apply \cref{eq:uncert_prop} is to construct a
+composite random vector by stacking the real and imaginary parts
+of~\vect{z} on top of each other (see \eg\
+\refCite{wikipedia:ComplexRandomVector}), \ie
 \begin{equation}
   \underaccent{\tilde}{\vect{z}}
   \equiv \begin{pmatrix}
@@ -151,44 +202,8 @@ similar block structure, \ie
   = \begin{pmatrix*}[l]
     \mat{J}_{\vect{u x}} & \mat{J}_{\vect{u y}} \\
     \mat{J}_{\vect{v x}} & \mat{J}_{\vect{v y}}
-  \end{pmatrix*} \in \mathbb{R}^{2m \times 2n}
+  \end{pmatrix*} \in \mathbb{R}^{2m \times 2n}.
 \end{equation}
-with
-\begin{align}
-  \label{eq:jacobian_ReRe_ImIm}
-  \mat{J}_{\!\vect{u x}}
-  ={}& \dpd{\vect{u}}{\vect{x}}
-  = \begin{pmatrix}
-    \pd{u_1}{x_1} & \cdots & \pd{u_1}{x_n} \\
-    \vdots        &        & \vdots \\
-    \pd{u_m}{x_1} & \cdots & \pd{u_m}{x_n}
-  \end{pmatrix}
-  \qquad&
-  \mat{J}_{\!\vect{v y}}
-  ={}& \dpd{\vect{v}}{\vect{y}}
-  = \begin{pmatrix}
-    \pd{v_1}{y_1} & \cdots & \pd{v_1}{y_n} \\
-    \vdots        &        & \vdots \\
-    \pd{v_m}{y_1} & \cdots & \pd{v_m}{y_n}
-  \end{pmatrix}
-  \\[2ex]
-  \label{eq:jacobian_ReIm}
-  \mat{J}_{\!\vect{u y}}
-  ={}& \dpd{\vect{u}}{\vect{y}}
-  = \begin{pmatrix}
-    \pd{u_1}{y_1} & \cdots & \pd{u_1}{y_n} \\
-    \vdots        &        & \vdots \\
-    \pd{u_m}{y_1} & \cdots & \pd{u_m}{y_n}
-  \end{pmatrix}
-  \quad&
-  \mat{J}_{\!\vect{v x}}
-  ={}& \dpd{\vect{v}}{\vect{x}}
-  = \begin{pmatrix}
-    \pd{v_1}{x_1} & \cdots & \pd{v_1}{x_n} \\
-    \vdots        &        & \vdots \\
-    \pd{v_m}{x_1} & \cdots & \pd{v_m}{x_n}
-  \end{pmatrix}
-\end{align}
 
 Inserting \cref{eq:cov_composite,eq:jacobian_composite} into
 \cref{eq:uncert_prop}, \ie
@@ -216,10 +231,10 @@ of~$\underaccent{\tilde}{\covMatSym}_{\!\vect{z}}$ given in
 information about the uncertainties and correlations of all real and
 imaginary parts of the function values.
 
-Although the above approach is straight forward, in practice it
+Although the above approach is straight-forward, in practice it
 quickly becomes very cumbersome.  The main reason for this is that the
 calculation of the composite Jacobian matrix using
-\crefrange{eq:jacobian_composite}{eq:jacobian_ReIm} can become quite
+\crefrange{eq:jacobian_composite}{eq:jacobian_ReIm_ImIm} can become quite
 involved already for rather simple expressions.  However, there is an
 approach called Wirtinger calculus\footnote{Sometimes, this approach
 is also referred to as
