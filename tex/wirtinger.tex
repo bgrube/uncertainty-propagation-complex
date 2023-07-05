@@ -44,8 +44,8 @@ necessary but not sufficient that the function is real differentiable,
 $\pdslash{v}{x}$, and $\pdslash{v}{y}$ exist.
 
 The \emph{Wirtinger
-derivative}~\cite{wikipedia:WirtingerDerivatives,Wirtinger:1927} is a
-generalization of the complex derivative that is also defined for
+derivative}~\cite{wikipedia:WirtingerDerivatives,Wirtinger:1927,Kreutz-Delgado:2009}
+is a generalization of the complex derivative that is also defined for
 functions that are real differentiable, but do not fulfill the
 Cauchy-Riemann conditions.  The Wirtinger derivative is in particular
 applicable to real-valued functions of complex-valued variables, which
@@ -156,13 +156,15 @@ The total differential of function~$f$ is
   \label{eq:differential_comp}
   \dif{f}(z)
   = \dif{f}(x + \imag y)
-  ={}& \dpd{f}{x}\, \dif{x} + \dpd{f}{y}\, \dif{y}
+  ={}& \rBrk[3]{\dpd{u}{x} + \imag \dpd{v}{x}}\, \dif{x} + \rBrk[3]{\dpd{u}{y} + \imag \dpd{v}{y}}\, \dif{y}
+  = \dpd{f}{x}\, \dif{x} + \dpd{f}{y}\, \dif{y}
   \\
   ={}& \dpd{f}{x}\, \frac{1}{2} \rBrk{\dif{z} + \dif{z^*}} + \dpd{f}{y}\, \frac{1}{2 \imag} \rBrk{\dif{z} - \dif{z^*}}
   = \frac{1}{2} \rBrk{\dpd{f}{x} - \imag \dpd{f}{y}}\, \dif{z} + \frac{1}{2} \rBrk{\dpd{f}{x} + \imag \dpd{f}{y}}\, \dif{z^*} \notag
   \\
   \label{eq:differential_wirtinger}
   ={}& \frac{1}{2} \dpd{f}{z}\, \dif{z} + \frac{1}{2} \dpd{f}{{z^*}}\, \dif{z^*}
+  = \dif{f}(z, z^*).
 \end{align}
 It can be calculated either via \cref{eq:differential_comp} using the
 real and imaginary parts or via \cref{eq:differential_wirtinger} using
@@ -185,3 +187,54 @@ derivative, \ie
   \dod{f}{z}
   = \dpd{f}{z}.
 \end{equation}
+
+
+\subsection{Multivariate Wirtinger calculus}
+\label{sec:wirtinger_multivariate}
+
+The generalization of Wirtinger calculus to higher dimensions is
+straight-forward (see \eg\ \refCite{Kreutz-Delgado:2009}).  Suppose we
+have a function $\vect{f}: \mathbb{C}^n \mapsto \mathbb{C}^m$, \ie in
+Wirtinger notation $\vect{f}(\vect{z}, \vect{z}^*) =
+\rBrk{f_1(\vect{z}, \vect{z}^*), \ldots, f_m(\vect{z},
+\vect{z}^*)}^T$, with the variable vector $\vect{z} = \rBrk{z_1,
+\ldots, z_n}^T \in \mathbb{C}^n$.
+
+From generalizing \cref{eq:differential_wirtinger} we obtain the total
+differential
+\begin{equation}
+  \label{eq:differential_wirtinger_dim}
+  \dif{\vect{f}}(\vect{z}, \vect{z}^*)
+  = \frac{1}{2} \dpd{\vect{f}}{\vect{z}}\, \dif{\vect{z}} + \frac{1}{2} \dpd{\vect{f}}{{\vect{z}^*}}\, \dif{\vect{z}^*}.
+\end{equation}
+Analogous to the two Wirtinger derivatives in the scalar case, we have
+two Wirtinger Jacobian matrices in the vector case: the
+\emph{Jacobian} matrix
+\begin{align}
+  \label{eq:wirtinger_jacobian}
+  \dpd{\vect{f}}{\vect{z}}
+  = \mat{J}
+  ={}& \begin{pmatrix}
+    \pd{f_1}{z_1} & \cdots & \pd{f_1}{z_n} \\
+    \vdots        &        & \vdots \\
+    \pd{f_m}{z_1} & \cdots & \pd{f_m}{z_n}
+  \end{pmatrix} \in \mathbb{C}^{m \times n}
+  \intertext{and the \emph{conjugate Jacobian} matrix}
+  \label{eq:wirtinger_conj_jacobian}
+  \dpd{\vect{f}}{{\vect{z}^*}}
+  = \tilde{\mat{J}}
+  ={}& \begin{pmatrix}
+    \pd{f_1}{{z_1^*}} & \cdots & \pd{f_1}{{z_n^*}} \\
+    \vdots          &        & \vdots \\
+    \pd{f_m}{{z_1^*}} & \cdots & \pd{f_m}{{z_n^*}}
+  \end{pmatrix} \in \mathbb{C}^{m \times n}.
+\end{align}
+Note that although~$\mat{J}$ and~$\tilde{\mat{J}}$ contain the same
+information as $\mat{J}_{\!\vect{u x}}$, $\mat{J}_{\!\vect{v x}}$,
+$\mat{J}_{\!\vect{u y}}$, and $\mat{J}_{\!\vect{v y}}$ in
+\cref{eq:jacobian_ReRe_ImRe,eq:jacobian_ReIm_ImIm}, they are usually
+much easier to calculate because the Wirtinger derivatives behave like
+real-valued derivatives.  Depending on the form of $\vect{f}$ this
+means that we, for example, can employ matrix calculus (see \eg\
+\refCite{wikipedia:MatrixCalculus}) to calculate~$\mat{J}$
+and~$\tilde{\mat{J}}$.
