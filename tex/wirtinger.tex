@@ -23,7 +23,9 @@ converges to the same value independent of the path $z \to z_0$ in the
 complex plane.  Note that this existence condition is much stricter
 than the one for the real derivative.  If a function is complex
 differentiable at every point of an open set~$D$ then it is
-\emph{holomorphic} on~$D$.
+\emph{holomorphic} on~$D$.\footnote{Holomorphic functions are also
+analytic, \ie can be expanded in a convergent power series, and vice
+versa.}
 
 We can relate the complex derivative to the real derivative by writing
 the function as $f(z) = f(x + \imag y) = u(x, y) + \imag v(x, y)$ with
@@ -31,6 +33,7 @@ $u, v: \mathbb{R}^2 \mapsto \mathbb{R}$.  If $f$~is holomorphic, the
 partial derivatives of the real functions~$u$ and~$v$ satisfy the
 Cauchy-Riemann conditions, \ie
 \begin{equation}
+  \label{eq:cauchy-riemann}
   \dpd{u}{x} = \dpd{v}{y}
   \quad\text{and}\quad
   \dpd{u}{y} = -\dpd{v}{x}.
@@ -39,3 +42,146 @@ Consequently, for a function to be complex differentiable it is
 necessary but not sufficient that the function is real differentiable,
 \ie that partial derivatives $\pdslash{u}{x}$, $\pdslash{u}{y}$,
 $\pdslash{v}{x}$, and $\pdslash{v}{y}$ exist.
+
+The \emph{Wirtinger
+derivative}~\cite{wikipedia:WirtingerDerivatives,Wirtinger:1927} is a
+generalization of the complex derivative that is also defined for
+functions that are real differentiable, but do not fulfill the
+Cauchy-Riemann conditions.  The Wirtinger derivative is in particular
+applicable to real-valued functions of complex-valued variables, which
+cannot satisfy \cref{eq:cauchy-riemann} except for the trivial case
+where these functions are constant.  For example, in partial-wave
+analyses, such functions appear in the form of intensity distributions
+of the measured events and in the form of likelihood functions that
+are maximized to estimate the unknown complex-valued parameters of the
+intensity functions.  In particular for the maximization of likelihood
+functions, it can be advantageous to know their derivatives \wrt the
+complex-valued parameters.
+
+For the Wirtinger derivative, we define two partial differential
+operators
+\begin{equation}
+  \label{eq:wirtinger_derivative}
+  \dpd{}{z}
+  \equiv \frac{1}{2}\, \rBrk[3]{\dpd{}{x} - \imag \dpd{}{y}}
+  \quad\text{and}\quad
+  \dpd{}{{z^*}}
+  \equiv \frac{1}{2}\, \rBrk[3]{\dpd{}{x} + \imag \dpd{}{y}}.
+\end{equation}
+This seems somewhat arbitrary at first.  However, if we consider that
+\begin{align}
+  \dpd{z}{z}
+  ={}& \frac{1}{2}\, \rBrk[3]{\dpd{z}{x} - \imag \dpd{z}{y}}
+  = \frac{1}{2}\, \rBrk[3]{\dUnderbrace{\dpd{x}{x}\vphantom{\dpd{}{y}}}{= 1} + \imag \dUnderbrace{\dpd{y}{x}\vphantom{\dpd{}{y}}}{= 0}
+  - \imag \dUnderbrace{\dpd{x}{y}}{= 0} - \imag^2 \dUnderbrace{\dpd{y}{y}}{= 1}}
+  = 1
+  \\
+  \intertext{and}
+  \dpd{z}{{z^*}}
+  ={}& \frac{1}{2}\, \rBrk[3]{\dpd{z}{x} + \imag \dpd{z}{y}}
+  = \frac{1}{2}\, \rBrk[3]{\dUnderbrace{\dpd{x}{x}\vphantom{\dpd{}{y}}}{= 1} + \imag \dUnderbrace{\dpd{y}{x}\vphantom{\dpd{}{y}}}{= 0}
+  + \imag \dUnderbrace{\dpd{x}{y}}{= 0} + \imag^2 \dUnderbrace{\dpd{y}{y}}{= 1}}
+  = 0
+\end{align}
+and similarly
+\begin{equation}
+  \dpd{z^*}{z}
+  = 0
+  \quad\text{and}\quad
+  \dpd{z^*}{{z^*}}
+  = 1
+\end{equation}
+we see that $\pdslash{}{z}$ and $\pdslash{}{{z^*}}$ behave as if~$z$
+and~$z^*$ would be independent variables.
+
+Using the definition in \cref{eq:wirtinger_derivative} one can show
+that $\pdslash{}{z}$ and $\pdslash{}{{z^*}}$
+\begin{itemize}
+  \item are linear operators, \ie
+  \begin{equation}
+    \dpd{}{z}\rBrk{\alpha f + \beta g}
+    = \alpha \dpd{f}{z} + \beta \dpd{g}{z}
+    \quad\text{and}\quad
+    \dpd{}{{z^*}}\rBrk{\alpha f + \beta g}
+    = \alpha \dpd{f}{{z^*}} + \beta \dpd{g}{{z^*}}
+  \end{equation}
+  with $f, g: \mathbb{C} \mapsto \mathbb{C}$ and $\alpha, \beta \in
+  \mathbb{C}$,
+  \item obey the product rule, \ie
+  \begin{equation}
+    \dpd{}{z}\rBrk{f\, g}
+    = \dpd{f}{z}\, g + f\, \dpd{g}{z}
+    \quad\text{and}\quad
+    \dpd{}{{z^*}}\rBrk{f\, g}
+    = \dpd{f}{{z^*}}\, g + f\, \dpd{g}{{z^*}},
+  \end{equation}
+  \item and obey the chain rule, \ie
+  \begin{equation}
+    \dpd{f\rBrk{g(z)}}{z}
+    = \dpd{f}{g}\, \dpd{g}{z} + \dpd{f}{{g^*}}\, \dpd{g^*}{z}
+    \quad\text{and}\quad
+    \dpd{f\rBrk{g(z)}}{{z^*}}
+    = \dpd{f}{g}\, \dpd{g}{{z^*}} + \dpd{f}{{g^*}}\, \dpd{g^*}{{z^*}}.
+  \end{equation}
+\end{itemize}
+They hence follow the same calculus as real derivatives.  Moreover,
+\begin{equation}
+  \rBrk{\dpd{f}{z}}^*
+  = \dpd{f^*}{{z^*}}
+  \quad\text{and}\quad
+  \rBrk{\dpd{f}{{z^*}}}^*
+  = \dpd{f^*}{z}.
+\end{equation}
+
+From the above, it is clear that we can calculate the Wirtinger
+derivatives of a function~$f$ by expressing it as a function of~$z$
+\underline{and}~$z^*$, \ie $f(z, z^*)$,\footnote{This also applies to
+nested functions, \eg $f\rBrk{g(z)}$ becomes $f\rBrk{g(z, z^*), g^*(z,
+z^*)}$.} and treating the two variables as if they would be
+independent, applying the same rules as for real-valued derivatives.
+
+For example, consider the (non-holomorphic) function $f(z) = \abs{z}$.
+In Wirtinger calculus, we rewrite it as $f(z, z^*) = \sqrt{z\, z^*}$.
+Applying the above rule, we obtain
+\begin{equation}
+  \dpd{f(z, z^*)}{z}
+  = \frac{z^*}{2 \sqrt{z\, z^*}}
+  \quad\text{and}\quad
+  \dpd{f(z, z^*)}{{z^*}}
+  = \frac{z}{2 \sqrt{z\, z^*}}.
+\end{equation}
+
+The total differential of function~$f$ is
+\begin{align}
+  \label{eq:differential_comp}
+  \dif{f}(z)
+  = \dif{f}(x + \imag y)
+  ={}& \dpd{f}{x}\, \dif{x} + \dpd{f}{y}\, \dif{y}
+  \\
+  ={}& \dpd{f}{x}\, \frac{1}{2} \rBrk{\dif{z} + \dif{z^*}} + \dpd{f}{y}\, \frac{1}{2 \imag} \rBrk{\dif{z} - \dif{z^*}}
+  = \frac{1}{2} \rBrk{\dpd{f}{x} - \imag \dpd{f}{y}}\, \dif{z} + \frac{1}{2} \rBrk{\dpd{f}{x} + \imag \dpd{f}{y}}\, \dif{z^*} \notag
+  \\
+  \label{eq:differential_wirtinger}
+  ={}& \frac{1}{2} \dpd{f}{z}\, \dif{z} + \frac{1}{2} \dpd{f}{{z^*}}\, \dif{z^*}
+\end{align}
+It can be calculated either via \cref{eq:differential_comp} using the
+real and imaginary parts or via \cref{eq:differential_wirtinger} using
+the Wirtinger derivatives.
+
+For holomorphic functions,
+\begin{equation}
+  \dpd{f}{{z^*}}
+  = \frac{1}{2}\, \rBrk[3]{\dpd{f}{x} + \imag \dpd{f}{y}}
+  = \frac{1}{2}\, \rBrk[3]{\dpd{u}{x} + \imag \dpd{v}{x} + \imag \dpd{u}{y} - \dpd{v}{y}}
+  \equalUsing{\cref{eq:cauchy-riemann}} 0.
+\end{equation}
+This means, the Cauchy-Riemann conditions are equivalent to
+$\pdslash{f}{{z^*}} = 0$ and a function is holomorphic if and only if
+it does not depend on~$z^*$ and hence can be written as a function
+of~$z$ only.  With \cref{eq:differential_wirtinger}, the Wirtinger
+derivative of a holomorphic function reduces to the complex
+derivative, \ie
+\begin{equation}
+  \dod{f}{z}
+  = \dpd{f}{z}.
+\end{equation}
