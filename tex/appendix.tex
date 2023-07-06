@@ -1,2 +1,50 @@
-\section{Calculation of covariance matrices in Python}%
+\section{Estimation of covariance matrices}%
 \label{sec:cov_python}
+
+In practice, the augmented covariance
+matrix~$\underaccent{\bar}{\covMatSym}_{\!\vect{z}}$ for a random
+vector~$\vect{z}$ is often estimated from a data set
+$\cBrk{\vect{z}_1, \ldots, \vect{z}_N}$, which contains $N$~events,
+using the sample covariance\footnote{Estimated quantities are
+indicated by a hat.}
+\begin{equation}
+  \label{eq:diffraction_sample_cov}
+  \underaccent{\bar}{\hat{\covMatSym}}_{\!\vect{z}}
+  = \cov{\underaccent{\bar}{\vect{z}}, \underaccent{\bar}{\vect{z}}}
+  = \frac{1}{N - 1}\, \sum_{i = 1}^N
+  \rBrk[1]{\underaccent{\bar}{\vect{z}}_i - \mean{\underaccent{\bar}{\vect{z}}}}\,
+  \rBrk[1]{\underaccent{\bar}{\vect{z}}_i - \mean{\underaccent{\bar}{\vect{z}}}}^\dagger.
+\end{equation}
+Here, $\mean{\underaccent{\bar}{\vect{z}}}$ is the sample mean.  Note
+that from a numerical standpoint the above form is not the most
+advantageous way to compute the covariance matrix.  See
+\refCite{wikipedia:CovarianceAlgorithm} for more suitable numerical
+algorithms.
+
+In NumPy, we can
+calculate~$\underaccent{\bar}{\hat{\covMatSym}}_{\!\vect{z}}$ directly
+by calling \pyinline{numpy.cov(z, numpy.conjugate(z))}, where
+\pyinline{z}~is a Numpy array that holds the~$N$ events for the random
+vector~$\vect{z}$.  Alternatively, we can construct the augmented
+vector~$\underaccent{\bar}{\vect{z}}$ using
+\pyinline{z_aug = numpy.block([[z], [numpy.conjugate(z)]])} and then call
+\pyinline{numpy.cov(z_aug)}.
+
+Note that depending on the size of your data set, calculating the
+augmented covariance matrix directly can be wasteful because of the
+redundancy contained in it.
+Constructing~$\underaccent{\bar}{\hat{\covMatSym}}_{\!\vect{z}}$ from
+the Hermitian and pseudo-covariance matrices using
+\cref{eq:cov_augmented} reduces the overhead.  In NumPy, the Hermitian
+covariance matrix~$\covMatSym_{\!\vect{z}}$ can be calculated directly
+by calling \pyinline{numpy.cov(z)}.  Unfortunately, NumPy has no
+function to calculate (only) the cross-covariance matrix, so for the
+pseudo-covariance matrix~$\tilde{\covMatSym}_{\!\vect{z}}$, we have to
+use \pyinline{numpy.cov(z, numpy.conjugate(z))[:n, n:]},
+where~\pyinline{n} is the dimension of the random vector~$\vect{z}$.
+The most efficient way for large data sets would be to calculate the
+three real-valued covariance matrices $\covMatSym_{\!\vect{x x}}$,
+$\covMatSym_{\!\vect{y y}}$, and $\covMatSym_{\!\vect{x y}}$ in
+\crefrange{eq:cov_ReRe}{eq:cov_ReIm} separately and then
+construct~$\underaccent{\bar}{\hat{\covMatSym}}_{\!\vect{z}}$ using
+\cref{eq:cov_composite,eq:cov_aug_from_to_composite}.
