@@ -126,6 +126,7 @@ that $\pdslash{}{z}$ and $\pdslash{}{{z^*}}$
 \end{itemize}
 They hence follow the same calculus as real derivatives.  Moreover,
 \begin{equation}
+  \label{eq:wirtinger_conj}
   \rBrk{\dpd{f}{z}}^*
   = \dpd{f^*}{{z^*}}
   \quad\text{and}\quad
@@ -237,4 +238,221 @@ much easier to calculate because the Wirtinger derivatives behave like
 real-valued derivatives.  Depending on the form of $\vect{f}$ this
 means that we, for example, can employ matrix calculus (see \eg\
 \refCite{wikipedia:MatrixCalculus}) to calculate~$\mat{J}$
-and~$\tilde{\mat{J}}$.
+and~$\tilde{\mat{J}}$.\todo{add relation between complex and real
+Jacobians}  For example, consider the holomorphic function
+$\vect{f}(\vect{z}, \vect{z}^*) = \mat{A}\, \vect{z}$ with $\mat{A}
+\in \mathbb{C}^{m \times n}$.  Using Wirtinger calculus, we directly
+get
+\begin{equation}
+  \dpd{\vect{f}}{\vect{z}}
+  = \mat{J}
+  = \mat{A}
+  \quad\text{and}\quad
+  \dpd{\vect{f}}{{\vect{z}^*}}
+  = \tilde{\mat{J}}
+  = \mat{0}.
+\end{equation}
+
+
+\subsection{Uncertainty propagation using augmented vectors}
+\label{sec:wirtinger_augmented}
+
+To perform uncertainty propagation for a function $\vect{f}:
+\mathbb{C}^n \mapsto \mathbb{C}^m$ using Wirtinger calculus, we
+express it as a function of~$\vect{z}$ and~$\vect{z}^*$, \ie
+$\vect{f}(\vect{z}, \vect{z}^*)$.  Hence, we need two covariance
+matrices: \one~the \emph{Hermitian covariance matrix}\footnote{We
+use~$\dagger$ to indicate the Hermitian conjugate.}
+\begin{align}
+  \label{eq:wirtinger_cov_herm}
+  \covMatSym_{\!\vect{z}}
+  ={}& \cov{\vect{z}, \vect{z}}
+  = \exptVal[2]{\rBrk[1]{\vect{z} - \exptVal{\vect{z}}}\, \rBrk[1]{\vect{z} - \exptVal{\vect{z}}}^\dagger}
+  \in \mathbb{C}^{n \times n},
+  \intertext{which is the auto-covariance matrix of~$\vect{z}$ and \two~the \emph{pseudo-covariance matrix}}
+  \label{eq:wirtinger_cov_pseudo}
+  \tilde{\covMatSym}_{\!\vect{z}}
+  ={}& \cov{\vect{z}, \vect{z}^*}
+  = \exptVal[2]{\rBrk[1]{\vect{z} - \exptVal{\vect{z}}}\, \rBrk[1]{\vect{z} - \exptVal{\vect{z}}}^T}
+  \in \mathbb{C}^{n \times n},
+\end{align}
+which is the cross-covariance matrix of~$\vect{z}$ and~$\vect{z}^*$.
+Like for the Jacobian matrices discussed in
+\cref{sec:wirtinger_multivariate}, the complex-valued
+$\covMatSym_{\!\vect{z}}$ and~$\tilde{\covMatSym}_{\!\vect{z}}$
+contain the same information as the real-valued covariance matrices
+$\covMatSym_{\!\vect{x x}}$, $\covMatSym_{\!\vect{y y}}$, and
+$\covMatSym_{\!\vect{x y}}$ of the real and imaginary parts
+of~$\vect{z}$ that we defined in
+\crefrange{eq:cov_ReRe}{eq:cov_ReIm}.\footnote{Note, however, that
+$\covMatSym_{\!\vect{z}}$ and~$\tilde{\covMatSym}_{\!\vect{z}}$
+contain redundant information, which might become an issue if many
+covariance matrices need to be written to and/or retrieved from
+computer memory or a storage device.}  These two sets of covariance
+matrices are related in the following way:
+\begin{align}
+  \label{eq:cov_wirtinger_to_real}
+  \covMatSym_{\!\vect{x x}}
+  ={}& \frac{1}{2}\, \Re\!\sBrk[1]{\covMatSym_{\!\vect{z}} + \tilde{\covMatSym}_{\!\vect{z}}}
+  &
+  \covMatSym_{\!\vect{y y}}
+  ={}& \frac{1}{2}\, \Re\!\sBrk[1]{\covMatSym_{\!\vect{z}} - \tilde{\covMatSym}_{\!\vect{z}}}
+  &
+  \covMatSym_{\!\vect{x y}}
+  ={}& \frac{1}{2}\, \Im\!\sBrk[1]{\covMatSym_{\!\vect{z}} - \tilde{\covMatSym}_{\!\vect{z}}}
+  = \covMatSym_{\!\vect{y x}}^T
+\end{align}
+and vice versa
+\begin{align}
+  \label{eq:cov_real_to_wirtinger}
+  \covMatSym_{\!\vect{z}}
+  ={}& \covMatSym_{\!\vect{x x}} + \covMatSym_{\!\vect{y y}} + \imag \rBrk[1]{\covMatSym_{\!\vect{y x}} - \covMatSym_{\!\vect{x y}}}
+  = \covMatSym_{\!\vect{z}}^\dagger
+  &
+  \tilde{\covMatSym}_{\!\vect{z}}
+  ={}& \covMatSym_{\!\vect{x x}} - \covMatSym_{\!\vect{y y}} + \imag \rBrk[1]{\covMatSym_{\!\vect{y x}} + \covMatSym_{\!\vect{x y}}}
+  = \tilde{\covMatSym}_{\!\vect{z}}^T.
+\end{align}
+
+In Wirtinger calculus, uncertainty propagation is most conveniently
+written in the \emph{augmented representation} (see \eg\ Sec.~6.1 in
+\refCite{Kreutz-Delgado:2009}).  This representation is obtained by
+stacking the random vector~$\vect{z}$ on top of its complex
+conjugate~$\vect{z}^*$, \ie the \emph{augmented vector}\footnote{We
+will indicate augmented quantities by underbars.} is
+\begin{equation}
+  \underaccent{\bar}{\vect{z}}
+  \equiv \begin{pmatrix*}[l]
+    \vect{z} \\
+    \vect{z}^*
+  \end{pmatrix*}
+  \in \mathbb{C}^{2n}.
+\end{equation}
+The augmented vector is related to the real-valued composite vector
+defined in \cref{eq:vec_composite} by a linear transformation, \ie
+\begin{equation}
+  \label{eq:vec_real_to_augmented}
+  \underaccent{\bar}{\vect{z}}
+  = \begin{pmatrix*}[l]
+    \vect{z} \\
+    \vect{z}^*
+  \end{pmatrix*}
+  = \mat{U}\, \begin{pmatrix}
+    \vect{x} \\
+    \vect{y}
+  \end{pmatrix}
+  = \mat{U}\, \underaccent{\tilde}{\vect{z}}
+  \quad\text{with}\quad
+  \mat{U}
+  = \begin{pmatrix*}[r]
+    \mat{1}_{n \times n} &  \imag \mat{1}_{n \times n} \\
+    \mat{1}_{n \times n} & -\imag \mat{1}_{n \times n}
+  \end{pmatrix*}.
+\end{equation}
+The inverse transformation is
+\begin{equation}
+  \underaccent{\tilde}{\vect{z}}
+  = \begin{pmatrix}
+    \vect{x} \\
+    \vect{y}
+  \end{pmatrix}
+  = \mat{U}^{-1} \begin{pmatrix*}[l]
+    \vect{z} \\
+    \vect{z}^*
+  \end{pmatrix*}
+  = \mat{U}^{-1}\, \underaccent{\bar}{\vect{z}}
+  \quad\text{with}\quad
+  \mat{U}^{-1}
+  = \frac{1}{2} \mat{U}^\dagger
+  = \frac{1}{2} \begin{pmatrix*}[r]
+    \mat{1}_{n \times n} & \mat{1}_{n \times n} \\
+  -\imag \mat{1}_{n \times n} & \imag \mat{1}_{n \times n}
+  \end{pmatrix*}.
+\end{equation}
+
+The \emph{augmented covariance matrix}
+for~$\underaccent{\bar}{\vect{z}}$ is constructed from
+$\covMatSym_{\!\vect{z}}$ and~$\tilde{\covMatSym}_{\!\vect{z}}$
+defined in \cref{eq:wirtinger_cov_herm,eq:wirtinger_cov_pseudo}:
+\begin{equation}
+  \label{eq:cov_augmented}
+  \underaccent{\bar}{\covMatSym}_{\!\vect{z}}
+  = \cov{\underaccent{\bar}{\vect{z}}, \underaccent{\bar}{\vect{z}}}
+  = \exptVal[2]{\rBrk[1]{\underaccent{\bar}{\vect{z}} - \exptVal{\underaccent{\bar}{\vect{z}}}}\,
+                \rBrk[1]{\underaccent{\bar}{\vect{z}} - \exptVal{\underaccent{\bar}{\vect{z}}}}^\dagger}
+  = \begin{pmatrix*}[l]
+    \covMatSym_{\!\vect{z}}           & \tilde{\covMatSym}_{\!\vect{z}} \\
+    \tilde{\covMatSym}_{\!\vect{z}}^* & \covMatSym_{\!\vect{z}}^*
+  \end{pmatrix*} \in \mathbb{C}^{2n \times 2n}.
+\end{equation}
+It is related to the real-valued composite covariance matrix defined
+in \cref{eq:cov_composite} by the same linear transformation defined
+in \cref{eq:vec_real_to_augmented}, \ie\todo{factor 1/2 missing?}
+\begin{equation}
+  \underaccent{\bar}{\covMatSym}_{\!\vect{z}}
+  = \mat{U}\, \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}\, \mat{U}^\dagger
+  \quad\text{and}\quad
+  \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}
+  = \mat{U}^\dagger\, \underaccent{\bar}{\covMatSym}_{\!\vect{z}}\, \mat{U}.
+\end{equation}
+
+Finally, we construct the \emph{augmented Jacobian matrix} from the
+Jacobian matrices defined in
+\cref{eq:wirtinger_jacobian,eq:wirtinger_conj_jacobian}, \ie
+\begin{equation}
+  \label{eq:jacobian_augmented}
+  \underaccent{\bar}{\mat{J}}
+  = \begin{pmatrix*}[l]
+    \mat{J}           & \tilde{\mat{J}} \\
+    \tilde{\mat{J}}^* & \mat{J}^*
+  \end{pmatrix*}
+  = \begin{pmatrix*}[l]
+    \pdslash{\vect{f}}{\vect{z}}              & \pdslash{\vect{f}}{{\vect{z}^*}} \\
+    \rBrk{\pdslash{\vect{f}}{{\vect{z}^*}}}^* & \rBrk{\pdslash{\vect{f}}{\vect{z}}}^*
+  \end{pmatrix*}
+  \equalUsing{\cref{eq:wirtinger_conj}} \begin{pmatrix*}[l]
+    \pdslash{\vect{f}}{\vect{z}}     & \pdslash{\vect{f}}{{\vect{z}^*}} \\
+    \pdslash{\vect{f}^*}{{\vect{z}}} & \pdslash{\vect{f}^*}{\vect{z}^*}
+  \end{pmatrix*}
+  \in \mathbb{C}^{2n \times 2n}.
+\end{equation}
+It is related to the real-valued composite Jacobian matrix defined in
+\cref{eq:jacobian_composite} by the same linear transformation defined in
+\cref{eq:vec_real_to_augmented}, \ie\todo{factor 1/2 missing?}
+\begin{equation}
+  \underaccent{\bar}{\mat{J}}
+  = \mat{U}\, \underaccent{\tilde}{\mat{J}}\, \mat{U}^\dagger
+  \quad\text{and}\quad
+  \underaccent{\tilde}{\mat{J}}
+  = \mat{U}^\dagger\, \underaccent{\bar}{\mat{J}}\, \mat{U}.
+\end{equation}
+
+Using the augmented covariance and Jacobian matrices in
+\cref{eq:jacobian_augmented,eq:cov_augmented}, we can calculate the
+augmented covariance
+matrix~$\underaccent{\bar}{\covMatSym}_{\!\vect{f}}$ of the augmented
+vector
+\begin{equation}
+  \underaccent{\bar}{\vect{f}}(\underaccent{\bar}{\vect{z}})
+  \equiv \begin{pmatrix*}[l]
+    \vect{f}(\vect{z}, \vect{z}^*) \\
+    \vect{f}^*(\vect{z}, \vect{z}^*)
+  \end{pmatrix*} \in \mathbb{C}^{2m}
+\end{equation}
+of function values using the same formula as for the real-valued
+uncertainty propagation given in \cref{eq:uncert_prop}, \ie
+\begin{equation}
+  \label{eq:uncert_prop_augmented}
+  \boxed{%
+    \underaccent{\bar}{\covMatSym}_{\!\vect{f}}
+    \approx \EvalAt[1]{\underaccent{\bar}{\mat{J}}}{\vect{z} = \vect{\upmu}}\,
+    \underaccent{\bar}{\covMatSym}_{\!\vect{z}}\,
+    \EvalAt[1]{\underaccent{\bar}{\mat{J}}^T}{\vect{z} = \vect{\upmu}}
+  } \in \mathbb{C}^{2m \times 2m},
+\end{equation}
+which has a block structure analogous to the one
+of~$\underaccent{\bar}{\covMatSym}_{\!\vect{z}}$ given in
+\cref{eq:cov_augmented} and contains the complete information about
+the uncertainties and correlations of all real and imaginary parts of
+the function values, which can be extracted using the equivalent of
+\cref{eq:cov_wirtinger_to_real}.
