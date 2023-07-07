@@ -234,16 +234,40 @@ two Wirtinger Jacobian matrices in the vector case: the
     \pd{f_m}{{z_1^*}} & \cdots & \pd{f_m}{{z_n^*}}
   \end{pmatrix} \in \mathbb{C}^{m \times n}.
 \end{align}
+The two matrices are related to the four real-valued Jacobian matrices
+in \cref{eq:jacobian_ReRe_ImRe,eq:jacobian_ReIm_ImIm} by
+\begin{align}
+  \label{eq:jacobian_wirtinger_to_real}
+  \mat{J}_{\!\vect{u x}}
+  ={}& \Re[1]{\mat{J}_{\!\vect{z}} + \tilde{\mat{J}}_{\!\vect{z}}}
+  &
+  \mat{J}_{\!\vect{v x}}
+  ={}& \Im[1]{\tilde{\mat{J}}_{\!\vect{z}} + \mat{J}_{\!\vect{z}}}
+  &
+  \mat{J}_{\!\vect{u y}}
+  ={}& \Im[1]{\tilde{\mat{J}}_{\!\vect{z}} - \mat{J}_{\!\vect{z}}}
+  &
+  \mat{J}_{\!\vect{v y}}
+  ={}& \Re[1]{\mat{J}_{\!\vect{z}} - \tilde{\mat{J}}_{\!\vect{z}}}
+\end{align}
+and vice versa
+\begin{align}
+  \label{eq:jacobian_real_to_wirtinger}
+  \mat{J}_{\!\vect{z}}
+  ={}& \frac{1}{2} \sBrk[2]{\mat{J}_{\!\vect{u x}} + \mat{J}_{\!\vect{v y}} + \imag \rBrk[1]{\mat{J}_{\!\vect{v x}} - \mat{J}_{\!\vect{u y}}}}
+  &
+  \tilde{\mat{J}}_{\!\vect{z}}
+  ={}& \frac{1}{2} \sBrk[2]{\mat{J}_{\!\vect{u x}} - \mat{J}_{\!\vect{v y}} + \imag \rBrk[1]{\mat{J}_{\!\vect{v x}} + \mat{J}_{\!\vect{u y}}}}.
+\end{align}
+
+
 Note that although~$\mat{J}$ and~$\tilde{\mat{J}}$ contain the same
 information as $\mat{J}_{\!\vect{u x}}$, $\mat{J}_{\!\vect{v x}}$,
-$\mat{J}_{\!\vect{u y}}$, and $\mat{J}_{\!\vect{v y}}$ in
-\cref{eq:jacobian_ReRe_ImRe,eq:jacobian_ReIm_ImIm}, they are usually
-much easier to calculate because the Wirtinger derivatives behave like
-real-valued derivatives.  Depending on the form of $\vect{f}$ this
-means that we, for example, can employ matrix calculus (see \eg\
-\refCite{wikipedia:MatrixCalculus}) to calculate~$\mat{J}$
-and~$\tilde{\mat{J}}$.\todo{add relation between complex and real
-Jacobians}  For example, consider the holomorphic function
+$\mat{J}_{\!\vect{u y}}$, and $\mat{J}_{\!\vect{v y}}$, they are
+usually much easier to calculate because the Wirtinger derivatives
+behave like real-valued derivatives.  Depending on the form of~$\vect{f}$ this means that we, for example, can employ matrix calculus
+(see \eg\ \refCite{wikipedia:MatrixCalculus}) to calculate~$\mat{J}$
+and~$\tilde{\mat{J}}$.  For example, consider the holomorphic function
 $\vect{f}(\vect{z}, \vect{z}^*) = \mat{A}\, \vect{z}$ with $\mat{A}
 \in \mathbb{C}^{m \times n}$.  Using Wirtinger calculus, we directly
 get
@@ -297,13 +321,13 @@ matrices are related in the following way:
 \begin{align}
   \label{eq:cov_wirtinger_to_real}
   \covMatSym_{\!\vect{x x}}
-  ={}& \frac{1}{2}\, \Re\!\sBrk[1]{\covMatSym_{\!\vect{z}} + \tilde{\covMatSym}_{\!\vect{z}}}
+  ={}& \frac{1}{2}\, \Re[1]{\covMatSym_{\!\vect{z}} + \tilde{\covMatSym}_{\!\vect{z}}}
   &
   \covMatSym_{\!\vect{y y}}
-  ={}& \frac{1}{2}\, \Re\!\sBrk[1]{\covMatSym_{\!\vect{z}} - \tilde{\covMatSym}_{\!\vect{z}}}
+  ={}& \frac{1}{2}\, \Re[1]{\covMatSym_{\!\vect{z}} - \tilde{\covMatSym}_{\!\vect{z}}}
   &
   \covMatSym_{\!\vect{x y}}
-  ={}& \frac{1}{2}\, \Im\!\sBrk[1]{\covMatSym_{\!\vect{z}} - \tilde{\covMatSym}_{\!\vect{z}}}
+  ={}& \frac{1}{2}\, \Im[1]{\tilde{\covMatSym}_{\!\vect{z}} - \covMatSym_{\!\vect{z}}}
   = \covMatSym_{\!\vect{y x}}^T
 \end{align}
 and vice versa
