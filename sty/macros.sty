@@ -93,8 +93,6 @@
 \newcommand*{\chisq}{\ensuremath{\chi^2}\xspace}
 % overwrite amsmath's definition of real and imag part
 % alternatively the "physics" package could be used
-\renewcommand*{\Re}{\operatorname{Re}}
-\renewcommand*{\Im}{\operatorname{Im}}
 % overwrite definition of \dif from commath package; add power as optional argument
 \renewcommand*{\dif}[1][]{\ifthenelse{\equal{#1}{}}{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}^{#1}}}
 \newcommand*{\pdif}[1][]{\ifthenelse{\equal{#1}{}}{\mathop{}\!\partial}{\mathop{}\!\partial^{#1}}}
@@ -131,6 +129,8 @@
 
 % ------------------------------------------------------------------------------
 % math operators
+\renewcommand*{\Re}[2][]{\operatorname{Re}\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
+\renewcommand*{\Im}[2][]{\operatorname{Im}\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
 \DeclareMathOperator{\trace}{tr}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator*{\argmax}{arg\,max}
