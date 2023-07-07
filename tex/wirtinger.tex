@@ -395,14 +395,14 @@ defined in \cref{eq:wirtinger_cov_herm,eq:wirtinger_cov_pseudo}:
 \end{equation}
 It is related to the real-valued composite covariance matrix defined
 in \cref{eq:cov_composite} by the same linear transformation defined
-in \cref{eq:vec_real_to_augmented}, \ie\todo{factor 1/2 missing?}
+in \cref{eq:vec_real_to_augmented}, \ie
 \begin{equation}
   \label{eq:cov_aug_from_to_composite}
   \underaccent{\bar}{\covMatSym}_{\!\vect{z}}
   = \mat{U}\, \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}\, \mat{U}^\dagger
   \quad\text{and}\quad
   \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}
-  = 4\, \mat{U}^\dagger\, \underaccent{\bar}{\covMatSym}_{\!\vect{z}}\, \mat{U}.
+  = \frac{1}{4}\, \mat{U}^\dagger\, \underaccent{\bar}{\covMatSym}_{\!\vect{z}}\, \mat{U}.
 \end{equation}
 
 Finally, we construct the \emph{augmented Jacobian matrix} from the
@@ -428,13 +428,13 @@ Jacobian matrices defined in
 This matrix is related to the real-valued composite Jacobian matrix
 defined in \cref{eq:jacobian_composite} by the same linear
 transformation defined in \cref{eq:vec_real_to_augmented},
-\ie\todo{factor 1/2 missing?}
+\ie
 \begin{equation}
   \underaccent{\bar}{\mat{J}}
-  = \mat{U}\, \underaccent{\tilde}{\mat{J}}\, \mat{U}^\dagger
+  = \frac{1}{2}\, \mat{U}\, \underaccent{\tilde}{\mat{J}}\, \mat{U}^\dagger
   \quad\text{and}\quad
   \underaccent{\tilde}{\mat{J}}
-  = 4\, \mat{U}^\dagger\, \underaccent{\bar}{\mat{J}}\, \mat{U}.
+  = \frac{1}{2}\, \mat{U}^\dagger\, \underaccent{\bar}{\mat{J}}\, \mat{U}.
 \end{equation}
 
 Using the augmented covariance and Jacobian matrices in
