@@ -109,7 +109,6 @@
 \RequirePackage{afterpage}                      % expand commands after current page is output; typical example: \afterpage{\clearpage}
 \RequirePackage{geometry}                       % allows to define page layout
 \RequirePackage{babel}                          % defines language specific typesetting
-\RequirePackage[autostyle=true]{csquotes}       % package for quoting text using the correct language-dependent symbols
 \RequirePackage{alphalph}                       % represent numbers with limited set of symbols; \eg a-z, aa-zz, ...
 \RequirePackage{enumitem}                       % adds extended customization interface to lists and enums
 %\RequirePackage{multicol}                       % adds environment for multicolumn output
@@ -151,10 +150,11 @@
   detect-weight=true,
   retain-explicit-plus=true,
 }
-\RequirePackage{relsize}                  % provides macros to change text size relative to current size
-\RequirePackage{realboxes}                % provides variants of box macros which reads their content as real box and not as macro argument
-\PassOptionsToPackage{mathlines}{lineno}  % minted loads lineno package
-\RequirePackage{minted}                   % typeset highlighted source code
+\RequirePackage{relsize}                   % provides macros to change text size relative to current size
+\RequirePackage{realboxes}                 % provides variants of box macros which reads their content as real box and not as macro argument
+\PassOptionsToPackage{mathlines}{lineno}   % minted loads lineno package
+\RequirePackage{minted}                    % typeset highlighted source code
+\RequirePackage[autostyle=true]{csquotes}  % package for quoting text using the correct language-dependent symbols; needs to be loaded after minted
 
 
 % ------------------------------------------------------------------------------
@@ -176,12 +176,12 @@
 %\RequirePackage[low-sup]{subdepth}  % avoid different height of subscript in cases like $A_a$ and $A_a^a$
 \RequirePackage{cancel}             % indicate canceling terms
 \RequirePackage{accents}            % miscellaneous tools for mathematical accents
-\RequirePackage{upgreek}            % macros for upright greek letters; e.g. for vector/matrix notation
 
 
 % ------------------------------------------------------------------------------
 % math fonts
-\RequirePackage{isomath}   % italic capital Greek letters, sets up bold italic and sans-serif bold italic math alphabets
+\RequirePackage[reuseMathAlphabets]{isomath}  % italic capital Greek letters, sets up bold italic and sans-serif bold italic math alphabets
+\RequirePackage{upgreek}   % macros for upright greek letters; e.g. for vector/matrix notation
 \RequirePackage{bbm}       % roman, sans-serif, and type-writer double-stroke font
 \RequirePackage{amsbsy}    % macros for bold math
 \RequirePackage{bm}        % macros for bold math
