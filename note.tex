@@ -24,6 +24,7 @@
 % {\usepackage{tikz}}%
 % \makeatother
 % \usepackage{animate}   % creates portable, JavaScript-driven PDF animations
+% \usepackage{appendix}  % facilities for modifying the typesetting of appendix titles
 
 
 % ------------------------------------------------------------------------------
@@ -51,7 +52,8 @@
 }
 
 % switch to lowercase alphabetic footnote symbols in brackets
-\renewcommand{\thefootnote}{[\alph{footnote}]}
+% use alphalph package to have unlimited number of footnote symbols
+\renewcommand{\thefootnote}{[\alphalph{\value{footnote}}]}
 % switch also for document title (\maketitle ignores the above)
 \makeatletter
 \let\@fnsymbol\@alph
@@ -156,8 +158,6 @@
 \input{tex/introduction}
 \input{tex/wirtinger}
 
-\renewcommand{\appendixtocname}{\appendixname}
-\renewcommand{\appendixpagename}{\appendixname}
 \appendix
 \appendixpage
 \addappheadtotoc
