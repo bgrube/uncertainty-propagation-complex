@@ -3,9 +3,9 @@
 
 Unfortunately, I was not able to find a complete derivation of
 uncertainty propagation using Wirtinger calculus in the literature.
-However, most of the ingredients can be found in
-\refsCite{Kreutz-Delgado:2009,Adali:2014}.  Below, the approach is
-briefly described.
+Most of the ingredients can be found in
+\refsCite{Kreutz-Delgado:2009,Adali:2014}.  Below, I briefly describe
+the approach.
 
 
 \subsection{The Wirtinger derivative}
@@ -142,12 +142,12 @@ derivatives of a function~$f$ in the following way: \one~by
 expressing~$f$ as a function of~$z$ \underline{and}~$z^*$, \ie by
 writing $f(z, z^*)$,\footnote{This also applies to nested functions,
 \eg $f\rBrk{g(z)}$ becomes $f\rBrk{g(z, z^*), g^*(z, z^*)}$.} \two~by
-treating the two variables as if they would be independent, and
-\three~by applying the same rules as for real-valued derivatives.
+treating~$z$ and~$z^*$ as if they would be independent, and \three~by
+applying the same rules as for real-valued derivatives.
 
 For example, consider the (non-holomorphic) function $f(z) = \abs{z}$.
-In Wirtinger calculus, we rewrite it as $f(z, z^*) = \sqrt{z\, z^*}$.
-Applying the above rules, we obtain
+In Wirtinger calculus, we rewrite this function as $f(z, z^*) =
+\sqrt{z\, z^*}$.  Applying the above rules, we obtain
 \begin{equation}
   \dpd{f(z, z^*)}{z}
   = \frac{z^*}{2 \sqrt{z\, z^*}}
@@ -156,7 +156,7 @@ Applying the above rules, we obtain
   = \frac{z}{2 \sqrt{z\, z^*}}.
 \end{equation}
 
-The total differential of~$f$ is
+The total differential of a function~$f$ is
 \begin{align}
   \label{eq:differential_comp}
   \dif{f}(z)
@@ -234,8 +234,9 @@ two Wirtinger Jacobian matrices in the vector case: the
     \pd{f_m}{{z_1^*}} & \cdots & \pd{f_m}{{z_n^*}}
   \end{pmatrix} \in \mathbb{C}^{m \times n}.
 \end{align}
-The two matrices are related to the four real-valued Jacobian matrices
-in \cref{eq:jacobian_ReRe_ImRe,eq:jacobian_ReIm_ImIm} by
+The two complex-valued matrices are related to the four real-valued
+Jacobian matrices in
+\cref{eq:jacobian_ReRe_ImRe,eq:jacobian_ReIm_ImIm} by
 \begin{align}
   \label{eq:jacobian_wirtinger_to_real}
   \mat{J}_{\!\vect{u x}}
@@ -264,12 +265,14 @@ Note that although~$\mat{J}$ and~$\tilde{\mat{J}}$ contain the same
 information as $\mat{J}_{\!\vect{u x}}$, $\mat{J}_{\!\vect{v x}}$,
 $\mat{J}_{\!\vect{u y}}$, and $\mat{J}_{\!\vect{v y}}$, they are
 usually much easier to calculate because the Wirtinger derivatives
-behave like real-valued derivatives.  Depending on the form of~$\vect{f}$ this means that we, for example, can employ matrix calculus
-(see \eg\ \refCite{wikipedia:MatrixCalculus}) to calculate~$\mat{J}$
-and~$\tilde{\mat{J}}$.  For example, consider the holomorphic function
-$\vect{f}(\vect{z}, \vect{z}^*) = \mat{A}\, \vect{z}$ with $\mat{A}
-\in \mathbb{C}^{m \times n}$.  Using Wirtinger calculus, we directly
-get
+behave like real-valued derivatives.  Depending on the form
+of~$\vect{f}$ this means that we, for example, can employ matrix
+calculus (see \eg\
+\refCite{wikipedia:MatrixCalculus,Laue:2018,Laue:2020,matrixcalculus})
+to calculate~$\mat{J}$ and~$\tilde{\mat{J}}$.  For example, consider
+the holomorphic function $\vect{f}(\vect{z}, \vect{z}^*) = \mat{A}\,
+\vect{z}$ with $\mat{A} \in \mathbb{C}^{m \times n}$.  Using Wirtinger
+calculus, we directly get
 \begin{equation}
   \dpd{\vect{f}}{\vect{z}}
   = \mat{J}
@@ -315,7 +318,7 @@ of~$\vect{z}$ that we defined in
 $\covMatSym_{\!\vect{z}}$ and~$\tilde{\covMatSym}_{\!\vect{z}}$
 contain redundant information, which might become an issue if many
 covariance matrices need to be written to and/or retrieved from
-computer memory or a storage device.}  These two sets of covariance
+computer memory or a storage device.}  The two sets of covariance
 matrices are related in the following way:
 \begin{align}
   \label{eq:cov_wirtinger_to_real}
@@ -416,9 +419,13 @@ defined in \cref{eq:wirtinger_cov_herm,eq:wirtinger_cov_pseudo}:
     \tilde{\covMatSym}_{\!\vect{z}}^* & \covMatSym_{\!\vect{z}}^*
   \end{pmatrix*} \in \mathbb{C}^{2n \times 2n}.
 \end{equation}
-It is related to the real-valued composite covariance matrix defined
-in \cref{eq:cov_composite} by the same linear transformation defined
-in \cref{eq:vec_real_to_augmented}, \ie
+It is hence the autocovariance matrix
+of~$\underaccent{\bar}{\vect{z}}$.
+$\underaccent{\bar}{\covMatSym}_{\!\vect{z}}$~is related to the
+real-valued composite covariance
+matrix~$\underaccent{\tilde}{\covMatSym}_{\!\vect{z}}$ defined in
+\cref{eq:cov_composite} by the linear transformation defined in
+\cref{eq:vec_real_to_augmented}, \ie
 \begin{equation}
   \label{eq:cov_aug_from_to_composite}
   \underaccent{\bar}{\covMatSym}_{\!\vect{z}}
@@ -429,7 +436,7 @@ in \cref{eq:vec_real_to_augmented}, \ie
 \end{equation}
 
 Finally, we construct the \emph{augmented Jacobian matrix} from the
-Jacobian matrices defined in
+Wirtinger Jacobian matrices defined in
 \cref{eq:wirtinger_jacobian,eq:wirtinger_conj_jacobian}:
 \begin{equation}
   \label{eq:jacobian_augmented}
@@ -448,9 +455,10 @@ Jacobian matrices defined in
   \end{pmatrix*}
   \in \mathbb{C}^{2n \times 2n}.
 \end{equation}
-This matrix is related to the real-valued composite Jacobian matrix
-defined in \cref{eq:jacobian_composite} by the same linear
-transformation defined in \cref{eq:vec_real_to_augmented},
+This matrix is related to the real-valued composite Jacobian
+matrix~$\underaccent{\tilde}{\mat{J}}$ defined in
+\cref{eq:jacobian_composite} by the linear transformation defined in
+\cref{eq:vec_real_to_augmented},
 \ie
 \begin{equation}
   \underaccent{\bar}{\mat{J}}
@@ -487,5 +495,5 @@ $\underaccent{\bar}{\covMatSym}_{\!\vect{f}}$ has a block structure
 analogous to the one of~$\underaccent{\bar}{\covMatSym}_{\!\vect{z}}$
 given in \cref{eq:cov_augmented} and contains the complete information
 about the uncertainties and correlations of all real and imaginary
-parts of the function values.  This can be extracted using the
-equivalent of \cref{eq:cov_wirtinger_to_real}.
+parts of the function values.  This information can be extracted using
+the equivalent of \cref{eq:cov_wirtinger_to_real}.

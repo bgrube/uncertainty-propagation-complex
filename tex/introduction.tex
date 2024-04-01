@@ -28,7 +28,7 @@ value and covariance matrix.} \ie
   \vect{y}(\vect{x})
   \approx \vect{y}(\vect{\upmu}) + \evalAt{\mat{J}}{\vect{x} = \vect{\upmu}} (\vect{x} - \vect{\upmu}).
 \end{equation}
-Here, $\mat{J}$~is the Jacobian matrix of
+Here, $\mat{J} \in \mathbb{R}^{m \times n}$ is the Jacobian matrix of
 $\vect{y}(\vect{x})$, \ie
 \begin{equation}
   \mat{J}
@@ -36,7 +36,7 @@ $\vect{y}(\vect{x})$, \ie
     \pd{y_1}{x_1} & \cdots & \pd{y_1}{x_n} \\
     \vdots        &        & \vdots \\
     \pd{y_m}{x_1} & \cdots & \pd{y_m}{x_n}
-  \end{pmatrix} \in \mathbb{R}^{m \times n}.
+  \end{pmatrix}.
 \end{equation}
 
 Taking the expectation value of \cref{eq:func_taylor}, we see that
@@ -94,14 +94,13 @@ with the random vector $\vect{z} = \rBrk{z_1, \ldots, z_n}^T \in
 
 Since the probability density function (PDF) of a complex-valued
 random vector is given by the joint PDF of its real and imaginary
-parts, in commonly used approaches, the uncertainty propagation is
-reduced to the real-valued case discussed in
-\cref{sec:intro_real_valued} by treating the real and imaginary parts
-separately, \ie by writing $\vect{f}(\vect{z}) = \vect{f}(\vect{x} +
-\imag \vect{y}) = \vect{u}(\vect{x}, \vect{y}) + \imag
-\vect{v}(\vect{x}, \vect{y})$.  Here, $\vect{u}, \vect{v}:
-\mathbb{R}^{2n} \mapsto R^m$ and $\vect{x}, \vect{y} \in
-\mathbb{R}^n$.
+parts, commonly applied approaches reduce the uncertainty propagation
+to the real-valued case discussed in \cref{sec:intro_real_valued} by
+treating the real and imaginary parts separately, \ie by writing
+$\vect{f}(\vect{z}) = \vect{f}(\vect{x} + \imag \vect{y}) =
+\vect{u}(\vect{x}, \vect{y}) + \imag \vect{v}(\vect{x}, \vect{y})$.
+Here, $\vect{u}, \vect{v}: \mathbb{R}^{2n} \mapsto R^m$ and $\vect{x},
+\vect{y} \in \mathbb{R}^n$.
 
 The total differential of $\vect{f}(\vect{z})$ can be written in terms
 of the partial derivatives of the real and imaginary parts
@@ -219,7 +218,7 @@ Inserting \cref{eq:cov_composite,eq:jacobian_composite} into
 \begin{equation}
   \label{eq:uncert_prop_composite}
   \underaccent{\tilde}{\covMatSym}_{\!\vect{f}}
-  = \cov{\vect{f}, \vect{f}}
+  = \cov{\underaccent{\tilde}{\vect{f}}, \underaccent{\tilde}{\vect{f}}}
   \approx \EvalAt[1]{\underaccent{\tilde}{\mat{J}}}{\vect{z} = \vect{\upmu}}\,
   \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}\,
   \EvalAt[1]{\underaccent{\tilde}{\mat{J}}^T}{\vect{z} = \vect{\upmu}}
@@ -241,8 +240,8 @@ of~$\underaccent{\tilde}{\covMatSym}_{\!\vect{z}}$ given in
 information about the uncertainties and correlations of all real and
 imaginary parts of the function values.
 
-Although the above approach is straight-forward, in practice it
-quickly becomes very cumbersome.  The main reason for this is that the
+Although the above approach is straight-forward, it quickly becomes
+very cumbersome in practice.  The main reason for this is that the
 calculation of the composite Jacobian matrix using
 \cref{eq:jacobian_ReRe_ImRe,eq:jacobian_ReIm_ImIm,eq:jacobian_composite}
 can become quite involved already for rather simple expressions.
