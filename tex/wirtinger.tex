@@ -280,7 +280,7 @@ calculus, we directly get
   \quad\text{and}\quad
   \dpd{\vect{f}}{{\vect{z}^*}}
   = \tilde{\mat{J}}
-  = \mat{0}.
+  = \zeroMat{m}{n}.
 \end{equation}
 
 
@@ -375,8 +375,8 @@ defined in \cref{eq:vec_composite} by a linear transformation, \ie
   \quad\text{with}\quad
   \mat{U}
   = \begin{pmatrix*}[r]
-    \mat{I}_{n \times n} &  \imag \mat{I}_{n \times n} \\
-    \mat{I}_{n \times n} & -\imag \mat{I}_{n \times n}
+    \identMat{n} &  \imag \identMat{n} \\
+    \identMat{n} & -\imag \identMat{n}
   \end{pmatrix*}.
 \end{equation}
 The inverse transformation is
@@ -395,13 +395,13 @@ The inverse transformation is
   \mat{U}^{-1}
   = \frac{1}{2} \mat{U}^\dagger
   = \frac{1}{2} \begin{pmatrix*}[r]
-    \mat{I}_{n \times n} & \mat{I}_{n \times n} \\
-  -\imag \mat{I}_{n \times n} & \imag \mat{I}_{n \times n}
+    \identMat{n} & \identMat{n} \\
+  -\imag \identMat{n} & \imag \identMat{n}
   \end{pmatrix*}
 \end{equation}
 such that
 \begin{equation}
-  \mat{U}\, \mat{U}^\dagger = \mat{U}^\dagger\, \mat{U} = 2\, \mat{I}_{2n \times 2n}.
+  \mat{U}\, \mat{U}^\dagger = \mat{U}^\dagger\, \mat{U} = 2\, \identMat{2n}.
 \end{equation}
 
 The \emph{augmented covariance matrix}
