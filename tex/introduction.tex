@@ -4,9 +4,9 @@
 \subsection{The real-valued case}
 \label{sec:intro_real_valued}
 
-A common problem in data analysis is that one wants to estimate value
-and uncertainty of a function based on given estimates for value and
-uncertainty of a random variable that this function depends on.
+A common problem in data analysis is that one wants to estimate the
+value and uncertainty of a function based on given estimates for value
+and uncertainty of a random variable that this function depends on.
 Assume we have an $m$-dimensional vector-valued function\footnote{We
 use bold symbols for vectors and matrices.} $\vect{y}: \mathbb{R}^n
 \mapsto \mathbb{R}^m$, \ie $\vect{y}(\vect{x}) = \rBrk{y_1(\vect{x}),
@@ -20,9 +20,11 @@ $\exptVal{\vect{y}(\vect{x})}$ and the covariance
 matrix~$\covMatSym_{\!\vect{y}} \in \mathbb{R}^{m \times m}$ of the
 function value, we Taylor-expand~$\vect{y}(\vect{x})$
 about~$\vect{\upmu}$ up to first order,\footnote{This formalism can be
-generalized to higher orders.  However, this requires that one knows
-the corresponding higher moments of~$\vect{x}$ beyond expectation
-value and covariance matrix.} \ie
+generalized to higher orders.  In general, the resulting propagated
+moments involve higher central moments~$\vect{x}$, although some
+lower-order corrections require only the covariance, and higher
+moments may be determined by the covariance under additional
+distributional assumptions~\cite{wikipedia:IsserlisTheorem}.} \ie
 \begin{equation}
   \label{eq:func_taylor}
   \vect{y}(\vect{x})
@@ -39,7 +41,8 @@ $\vect{y}(\vect{x})$, \ie
   \end{pmatrix}.
 \end{equation}
 
-Taking the expectation value of \cref{eq:func_taylor}, we see that
+Taking the expectation value of \cref{eq:func_taylor}, we see that to
+first order
 \begin{equation}
   \label{eq:func_expt_val}
   \exptVal{\vect{y}(\vect{x})}
@@ -150,7 +153,7 @@ Here,
 are the Jacobian matrices of~$\vect{u}$ and~$\vect{v}$ \wrt~$\vect{x}$
 and~$\vect{y}$, respectively.
 
-A straight-forward scheme to apply \cref{eq:uncert_prop} to propagate
+A straightforward scheme to apply \cref{eq:uncert_prop} to propagate
 the uncertainties is to use the \emph{composite representation}, where
 the vector of the real parts of~\vect{z} is stacked on top of the
 vector of the imaginary parts (see \eg\
@@ -203,7 +206,16 @@ x}}$~and $\covMatSym_{\!\vect{y y}}$ are symmetric,
 $\covMatSym_{\!\vect{x y}}$~is not.
 
 To apply \cref{eq:uncert_prop} we need to define the corresponding
-\emph{composite Jacobian matrix}~$\underaccent{\tilde}{\mat{J}}$,
+\emph{composite Jacobian matrix}~$\underaccent{\tilde}{\mat{J}}$ of
+the composite vector of function values,
+\begin{equation}
+  \label{eq:vec_composite_f}
+  \underaccent{\tilde}{\vect{f}}(\underaccent{\tilde}{\vect{z}})
+  = \begin{pmatrix}
+    \vect{u}(\vect{x}, \vect{y}) \\
+    \vect{v}(\vect{x}, \vect{y})
+  \end{pmatrix} \in \mathbb{R}^{2m},
+\end{equation}
 which has a similar block structure as
 $\underaccent{\tilde}{\covMatSym}_{\!\vect{z}}$, \ie
 \begin{equation}
@@ -214,27 +226,19 @@ $\underaccent{\tilde}{\covMatSym}_{\!\vect{z}}$, \ie
     \mat{J}_{\vect{v x}} & \mat{J}_{\vect{v y}}
   \end{pmatrix*} \in \mathbb{R}^{2m \times 2n}.
 \end{equation}
-
 Inserting \cref{eq:cov_composite,eq:jacobian_composite} into
 \cref{eq:uncert_prop}, we get the composite covariance matrix
 \begin{equation}
   \label{eq:uncert_prop_composite}
   \underaccent{\tilde}{\covMatSym}_{\!\vect{f}}
-  = \cov{\underaccent{\tilde}{\vect{f}}, \underaccent{\tilde}{\vect{f}}}
-  \approx \EvalAt[1]{\underaccent{\tilde}{\mat{J}}}{\vect{z} = \vect{\upmu}}\,
+  = \cov{\underaccent{\tilde}{\vect{f}}(\underaccent{\tilde}{\vect{z}}), \underaccent{\tilde}{\vect{f}}(\underaccent{\tilde}{\vect{z}})}
+  \approx \EvalAt[1]{\underaccent{\tilde}{\mat{J}}}{\underaccent{\tilde}{\vect{z}} = \underaccent{\tilde}{\vect{\upmu}}}\,
   \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}\,
-  \EvalAt[1]{\underaccent{\tilde}{\mat{J}}^T}{\vect{z} = \vect{\upmu}}
+  \EvalAt[1]{\underaccent{\tilde}{\mat{J}}^T}{\underaccent{\tilde}{\vect{z}} = \underaccent{\tilde}{\vect{\upmu}}}
   \in \mathbb{R}^{2m \times 2m},
 \end{equation}
-which is the autocovariance matrix of the composite vector
-\begin{equation}
-  \underaccent{\tilde}{\vect{f}}
-  = \begin{pmatrix}
-    \vect{u}(\vect{x}, \vect{y}) \\
-    \vect{v}(\vect{x}, \vect{y})
-  \end{pmatrix} \in \mathbb{R}^{2m}
-\end{equation}
-of function values.
+which is the autocovariance matrix
+of~$\underaccent{\tilde}{\vect{f}}(\underaccent{\tilde}{\vect{z}})$.
 $\underaccent{\tilde}{\covMatSym}_{\!\vect{f}}$~has a block structure
 analogous to the one
 of~$\underaccent{\tilde}{\covMatSym}_{\!\vect{z}}$ given in
