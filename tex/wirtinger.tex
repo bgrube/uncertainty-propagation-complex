@@ -29,21 +29,21 @@ on~$D$.\footnote{Holomorphic functions are also analytic, \ie they can
 be expanded in a convergent power series, and vice versa.}
 
 We can relate the complex derivative to the real derivative by writing
-the function as $f(z) = f(x + \imag y) = u(x, y) + \imag\, v(x, y)$ with
-$u, v: \mathbb{R}^2 \mapsto \mathbb{R}$.  If $f$~is holomorphic, the
-partial derivatives of the real functions~$u$ and~$v$ satisfy the
-Cauchy-Riemann conditions, \ie
+the function as $f(z) = f(x + \imag y) = u(x, y) + \imag\, v(x, y)$
+with $u, v: \mathbb{R}^2 \mapsto \mathbb{R}$.  If $f$~is holomorphic,
+the partial derivatives of the real functions~$u$ and~$v$ need to
+satisfy the Cauchy-Riemann conditions, \ie
 \begin{equation}
   \label{eq:cauchy-riemann}
   \dpd{u}{x} = \dpd{v}{y}
   \quad\text{and}\quad
   \dpd{u}{y} = -\dpd{v}{x}.
 \end{equation}
-Consequently, the existence of the partial derivatives
-$\pdslash{u}{x}$, $\pdslash{u}{y}$, $\pdslash{v}{x}$, and
-$\pdslash{v}{y}$, \ie the real differentiability of~$f$, is a
-necessary but not sufficient conditions for~$f$ to be complex
-differentiable.
+Consequently, the real differentiability of~$f$, \ie the existence and
+continuity of its partial derivatives $\pdslash{u}{x}$,
+$\pdslash{u}{y}$, $\pdslash{v}{x}$, and $\pdslash{v}{y}$ in a
+neighborhood of~$z_0$, is a necessary but not sufficient condition
+for~$f$ to be complex differentiable.
 
 The \emph{Wirtinger
 derivative}~\cite{wikipedia:WirtingerDerivatives,Wirtinger:1927,Kreutz-Delgado:2009}
@@ -94,7 +94,10 @@ and similarly
   = 1
 \end{equation}
 we see that $\pdslash{}{z}$ and $\pdslash{}{{z^*}}$ behave as if~$z$
-and~$z^*$ would be independent variables.
+and~$z^*$ were independent variables.  Thus, for the purpose of
+Wirtinger derivatives, $z$~and~$z^*$ can be treated as formally
+independent variables, even though their numerical values are related
+by complex conjugation.
 
 Furthermore, using the definition in \cref{eq:wirtinger_derivative}
 one can show that $\pdslash{}{z}$ and $\pdslash{}{{z^*}}$
@@ -119,10 +122,10 @@ one can show that $\pdslash{}{z}$ and $\pdslash{}{{z^*}}$
   \end{equation}
   \item and obey the chain rule, \ie
   \begin{equation}
-    \dpd{f\rBrk{g(z)}}{z}
+    \dpd{f\rBrk{g(z, z^*), g^*(z, z^*)}}{z}
     = \dpd{f}{g}\, \dpd{g}{z} + \dpd{f}{{g^*}}\, \dpd{g^*}{z}
     \quad\text{and}\quad
-    \dpd{f\rBrk{g(z)}}{{z^*}}
+    \dpd{f\rBrk{g(z, z^*), g^*(z, z^*)}}{{z^*}}
     = \dpd{f}{g}\, \dpd{g}{{z^*}} + \dpd{f}{{g^*}}\, \dpd{g^*}{{z^*}}.
   \end{equation}
 \end{itemize}
@@ -145,9 +148,12 @@ writing $f(z, z^*)$,\footnote{This also applies to nested functions,
 treating~$z$ and~$z^*$ as if they would be independent, and \three~by
 applying the same rules as for real-valued derivatives.
 
-For example, consider the (non-holomorphic) function $f(z) = \abs{z}$.
-In Wirtinger calculus, we rewrite this function as $f(z, z^*) =
-\sqrt{z\, z^*}$.  Applying the above rules, we obtain
+For example, consider the (non-holomorphic) function $f(z) = \abs{z}$
+for $z \neq 0$.  In Wirtinger calculus, we rewrite this function as
+$f(z, z^*) = \sqrt{z\, z^*}$.  Applying the above rules, we
+obtain\footnote{Note that at $z = 0$, $\abs{z}$ is not differentiable
+as a function of the real variables~$x$ and~$y$ and hence the
+Wirtinger derivatives do not exist.}
 \begin{equation}
   \dpd{f(z, z^*)}{z}
   = \frac{z^*}{2 \sqrt{z\, z^*}}
@@ -183,8 +189,8 @@ For holomorphic functions,
   \equalUsing{\cref{eq:cauchy-riemann}} 0.
 \end{equation}
 This means, the Cauchy-Riemann conditions are equivalent to
-$\pdslash{f}{{z^*}} = 0$ and a function is holomorphic if and only if
-it does not depend on~$z^*$ and hence can be written as a function
+$\pdslash{f}{{z^*}} = 0$.  Thus, in Wirtinger calculus, a holomorphic
+function is independent of~$z^*$ and may be written as a function
 of~$z$ only.  With \cref{eq:differential_wirtinger}, the Wirtinger
 derivative of a holomorphic function reduces to the complex
 derivative, \ie
@@ -198,7 +204,7 @@ derivative, \ie
 \label{sec:wirtinger_multivariate}
 
 The generalization of Wirtinger calculus to higher dimensions is
-straight-forward (see \eg\ \refCite{Kreutz-Delgado:2009}).  Suppose we
+straightforward (see \eg\ \refCite{Kreutz-Delgado:2009}).  Suppose we
 have a function $\vect{f}: \mathbb{C}^n \mapsto \mathbb{C}^m$, \ie in
 Wirtinger notation $\vect{f}(\vect{z}, \vect{z}^*) =
 \rBrk{f_1(\vect{z}, \vect{z}^*), \ldots, f_m(\vect{z}, \vect{z}^*)}^T
@@ -213,8 +219,8 @@ differential
   = \dpd{\vect{f}}{\vect{z}}\, \dif{\vect{z}} + \dpd{\vect{f}}{{\vect{z}^*}}\, \dif{\vect{z}^*}.
 \end{equation}
 Analogous to the two Wirtinger derivatives in the scalar case, we have
-two Wirtinger Jacobian matrices in the vector case: the
-\emph{Jacobian matrix}
+two Wirtinger Jacobian matrices in the vector case: the \emph{Jacobian
+matrix} of~$\vect{f}$,
 \begin{align}
   \label{eq:wirtinger_jacobian}
   \dpd{\vect{f}}{\vect{z}}
@@ -223,8 +229,8 @@ two Wirtinger Jacobian matrices in the vector case: the
     \pd{f_1}{z_1} & \cdots & \pd{f_1}{z_n} \\
     \vdots        &        & \vdots \\
     \pd{f_m}{z_1} & \cdots & \pd{f_m}{z_n}
-  \end{pmatrix} \in \mathbb{C}^{m \times n}
-  \intertext{and the \emph{conjugate Jacobian matrix}}
+  \end{pmatrix} \in \mathbb{C}^{m \times n},
+  \intertext{and the \emph{conjugate-coordinate Jacobian matrix} of~$\vect{f}$,\footnotemark}
   \label{eq:wirtinger_conj_jacobian}
   \dpd{\vect{f}}{{\vect{z}^*}}
   = \tilde{\mat{J}}
@@ -234,30 +240,31 @@ two Wirtinger Jacobian matrices in the vector case: the
     \pd{f_m}{{z_1^*}} & \cdots & \pd{f_m}{{z_n^*}}
   \end{pmatrix} \in \mathbb{C}^{m \times n}.
 \end{align}
-The two complex-valued matrices are related to the four real-valued
-Jacobian matrices in
+\footnotetext{Note that in general $\pdslash{\vect{f}}{{\vect{z}^*}}
+\neq \rBrk{\pdslash{\vect{f}}{\vect{z}}}^*$.}  The two complex-valued
+matrices are related to the four real-valued Jacobian matrices in
 \cref{eq:jacobian_ReRe_ImRe,eq:jacobian_ReIm_ImIm} by
 \begin{align}
   \label{eq:jacobian_wirtinger_to_real}
   \mat{J}_{\!\vect{u x}}
-  ={}& \Re[1]{\mat{J}_{\!\vect{z}} + \tilde{\mat{J}}_{\!\vect{z}}}
+  ={}& \Re[1]{\mat{J} + \tilde{\mat{J}}}
   &
   \mat{J}_{\!\vect{v x}}
-  ={}& \Im[1]{\tilde{\mat{J}}_{\!\vect{z}} + \mat{J}_{\!\vect{z}}}
+  ={}& \Im[1]{\tilde{\mat{J}} + \mat{J}}
   &
   \mat{J}_{\!\vect{u y}}
-  ={}& \Im[1]{\tilde{\mat{J}}_{\!\vect{z}} - \mat{J}_{\!\vect{z}}}
+  ={}& \Im[1]{\tilde{\mat{J}} - \mat{J}}
   &
   \mat{J}_{\!\vect{v y}}
-  ={}& \Re[1]{\mat{J}_{\!\vect{z}} - \tilde{\mat{J}}_{\!\vect{z}}}
+  ={}& \Re[1]{\mat{J} - \tilde{\mat{J}}}
 \end{align}
 and vice versa
 \begin{align}
   \label{eq:jacobian_real_to_wirtinger}
-  \mat{J}_{\!\vect{z}}
+  \mat{J}
   ={}& \frac{1}{2} \sBrk[2]{\mat{J}_{\!\vect{u x}} + \mat{J}_{\!\vect{v y}} + \imag \rBrk[1]{\mat{J}_{\!\vect{v x}} - \mat{J}_{\!\vect{u y}}}}
   &
-  \tilde{\mat{J}}_{\!\vect{z}}
+  \tilde{\mat{J}}
   ={}& \frac{1}{2} \sBrk[2]{\mat{J}_{\!\vect{u x}} - \mat{J}_{\!\vect{v y}} + \imag \rBrk[1]{\mat{J}_{\!\vect{v x}} + \mat{J}_{\!\vect{u y}}}}.
 \end{align}
 
@@ -367,17 +374,18 @@ defined in \cref{eq:vec_composite} by a linear transformation, \ie
     \vect{z} \\
     \vect{z}^*
   \end{pmatrix*}
-  = \mat{U}\, \begin{pmatrix}
+  = \mat{U}_n\, \begin{pmatrix}
     \vect{x} \\
     \vect{y}
   \end{pmatrix}
-  = \mat{U}\, \underaccent{\tilde}{\vect{z}}
+  = \mat{U}_n\, \underaccent{\tilde}{\vect{z}}
   \quad\text{with}\quad
-  \mat{U}
+  \mat{U}_n
   = \begin{pmatrix*}[r]
     \identMat{n} &  \imag \identMat{n} \\
     \identMat{n} & -\imag \identMat{n}
-  \end{pmatrix*}.
+  \end{pmatrix*}
+  \in \mathbb{C}^{2n \times 2n}.
 \end{equation}
 The inverse transformation is
 \begin{equation}
@@ -386,22 +394,41 @@ The inverse transformation is
     \vect{x} \\
     \vect{y}
   \end{pmatrix}
-  = \mat{U}^{-1} \begin{pmatrix*}[l]
+  = \mat{U}_n^{-1} \begin{pmatrix*}[l]
     \vect{z} \\
     \vect{z}^*
   \end{pmatrix*}
-  = \mat{U}^{-1}\, \underaccent{\bar}{\vect{z}}
+  = \mat{U}_n^{-1}\, \underaccent{\bar}{\vect{z}}
   \quad\text{with}\quad
-  \mat{U}^{-1}
-  = \frac{1}{2} \mat{U}^\dagger
+  \mat{U}_n^{-1}
+  = \frac{1}{2} \mat{U}_n^\dagger
   = \frac{1}{2} \begin{pmatrix*}[r]
     \identMat{n} & \identMat{n} \\
-  -\imag \identMat{n} & \imag \identMat{n}
+    -\imag \identMat{n} & \imag \identMat{n}
   \end{pmatrix*}
 \end{equation}
 such that
 \begin{equation}
-  \mat{U}\, \mat{U}^\dagger = \mat{U}^\dagger\, \mat{U} = 2\, \identMat{2n}.
+  \mat{U}_n\, \mat{U}_n^\dagger
+  = \mat{U}_n^\dagger\, \mat{U}_n = 2\, \identMat{2n}.
+\end{equation}
+
+Similarly, we define the augmented vector of the function values,
+\begin{equation}
+  \underaccent{\bar}{\vect{f}}(\underaccent{\bar}{\vect{z}})
+  \equiv \begin{pmatrix*}[l]
+    \vect{f}(\vect{z}, \vect{z}^*) \\
+    \vect{f}^*(\vect{z}, \vect{z}^*)
+  \end{pmatrix*} \in \mathbb{C}^{2m},
+\end{equation}
+which is related to the corresponding real-valued composite vector
+defined in \cref{eq:vec_composite_f} by
+\begin{equation}
+  \underaccent{\bar}{\vect{f}}(\underaccent{\bar}{\vect{z}})
+  = \mat{U}_m\, \underaccent{\tilde}{\vect{f}}(\underaccent{\tilde}{\vect{z}})
+  \qquad\text{and}\qquad
+  \underaccent{\tilde}{\vect{f}}(\underaccent{\tilde}{\vect{z}})
+  = \mat{U}_m^{-1}\, \underaccent{\bar}{\vect{f}}(\underaccent{\bar}{\vect{z}}).
 \end{equation}
 
 The \emph{augmented covariance matrix}
@@ -420,23 +447,28 @@ defined in \cref{eq:wirtinger_cov_herm,eq:wirtinger_cov_pseudo}:
   \end{pmatrix*} \in \mathbb{C}^{2n \times 2n}.
 \end{equation}
 It is hence the autocovariance matrix
-of~$\underaccent{\bar}{\vect{z}}$.
-$\underaccent{\bar}{\covMatSym}_{\!\vect{z}}$~is related to the
-real-valued composite covariance
+of~$\underaccent{\bar}{\vect{z}}$.\footnote{Note
+that~$\underaccent{\bar}{\covMatSym}_{\!\vect{z}}$ is not the
+covariance matrix of an arbitrary $2n$-dimensional complex random
+vector but is structured such that it represents the subspace
+constrained by the statistical relationships between~$\vect{z}$
+and~$\vect{z}^*$.}  $\underaccent{\bar}{\covMatSym}_{\!\vect{z}}$~is
+related to the real-valued composite covariance
 matrix~$\underaccent{\tilde}{\covMatSym}_{\!\vect{z}}$ defined in
 \cref{eq:cov_composite} by the linear transformation defined in
 \cref{eq:vec_real_to_augmented}, \ie
 \begin{equation}
   \label{eq:cov_aug_from_to_composite}
   \underaccent{\bar}{\covMatSym}_{\!\vect{z}}
-  = \mat{U}\, \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}\, \mat{U}^\dagger
+  = \mat{U}_n\, \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}\, \mat{U}_n^\dagger
   \quad\text{and}\quad
   \underaccent{\tilde}{\covMatSym}_{\!\vect{z}}
-  = \frac{1}{4}\, \mat{U}^\dagger\, \underaccent{\bar}{\covMatSym}_{\!\vect{z}}\, \mat{U}.
+  = \frac{1}{4}\, \mat{U}_n^\dagger\, \underaccent{\bar}{\covMatSym}_{\!\vect{z}}\, \mat{U}_n.
 \end{equation}
 
-Finally, we construct the \emph{augmented Jacobian matrix} from the
-Wirtinger Jacobian matrices defined in
+Finally, we construct the \emph{augmented Jacobian matrix}
+of~$\underaccent{\bar}{\vect{f}}(\underaccent{\bar}{\vect{z}})$ from
+the Wirtinger Jacobian matrices defined in
 \cref{eq:wirtinger_jacobian,eq:wirtinger_conj_jacobian}:
 \begin{equation}
   \label{eq:jacobian_augmented}
@@ -453,7 +485,7 @@ Wirtinger Jacobian matrices defined in
     \pdslash{\vect{f}}{\vect{z}}     & \pdslash{\vect{f}}{{\vect{z}^*}} \\
     \pdslash{\vect{f}^*}{{\vect{z}}} & \pdslash{\vect{f}^*}{\vect{z}^*}
   \end{pmatrix*}
-  \in \mathbb{C}^{2n \times 2n}.
+  \in \mathbb{C}^{2m   \times 2n}.
 \end{equation}
 This matrix is related to the real-valued composite Jacobian
 matrix~$\underaccent{\tilde}{\mat{J}}$ defined in
@@ -462,33 +494,28 @@ matrix~$\underaccent{\tilde}{\mat{J}}$ defined in
 \ie
 \begin{equation}
   \underaccent{\bar}{\mat{J}}
-  = \frac{1}{2}\, \mat{U}\, \underaccent{\tilde}{\mat{J}}\, \mat{U}^\dagger
+  = \frac{1}{2}\, \mat{U}_m\, \underaccent{\tilde}{\mat{J}}\, \mat{U}_n^\dagger
   \quad\text{and}\quad
   \underaccent{\tilde}{\mat{J}}
-  = \frac{1}{2}\, \mat{U}^\dagger\, \underaccent{\bar}{\mat{J}}\, \mat{U}.
+  = \frac{1}{2}\, \mat{U}_m^\dagger\, \underaccent{\bar}{\mat{J}}\, \mat{U}_n.
 \end{equation}
 
 Using the augmented covariance and Jacobian matrices in
 \cref{eq:jacobian_augmented,eq:cov_augmented}, we can calculate the
 augmented covariance
 matrix~$\underaccent{\bar}{\covMatSym}_{\!\vect{f}}$ of the augmented
-vector
-\begin{equation}
-  \underaccent{\bar}{\vect{f}}(\underaccent{\bar}{\vect{z}})
-  \equiv \begin{pmatrix*}[l]
-    \vect{f}(\vect{z}, \vect{z}^*) \\
-    \vect{f}^*(\vect{z}, \vect{z}^*)
-  \end{pmatrix*} \in \mathbb{C}^{2m}
-\end{equation}
-of function values using the same formula as for the real-valued
-uncertainty propagation given in \cref{eq:uncert_prop}, \ie
+vector of function values using the same formula as for the
+real-valued uncertainty propagation given in \cref{eq:uncert_prop},
+\ie
 \begin{equation}
   \label{eq:uncert_prop_augmented}
   \boxed{%
     \underaccent{\bar}{\covMatSym}_{\!\vect{f}}
-    \approx \EvalAt[1]{\underaccent{\bar}{\mat{J}}}{\vect{z} = \vect{\upmu}}\,
+    = \cov{\underaccent{\bar}{\vect{f}}(\underaccent{\bar}{\vect{z}}),
+    \underaccent{\bar}{\vect{f}}(\underaccent{\bar}{\vect{z}})}
+    \approx \EvalAt[1]{\underaccent{\bar}{\mat{J}}}{\underaccent{\bar}{\vect{z}} = \underaccent{\bar}{\vect{\upmu}}}\,
     \underaccent{\bar}{\covMatSym}_{\!\vect{z}}\,
-    \EvalAt[1]{\underaccent{\bar}{\mat{J}}^\dagger}{\vect{z} = \vect{\upmu}}
+    \EvalAt[1]{\underaccent{\bar}{\mat{J}}^\dagger}{\underaccent{\bar}{\vect{z}} = \underaccent{\bar}{\vect{\upmu}}}
   } \in \mathbb{C}^{2m \times 2m}.
 \end{equation}
 $\underaccent{\bar}{\covMatSym}_{\!\vect{f}}$ has a block structure
