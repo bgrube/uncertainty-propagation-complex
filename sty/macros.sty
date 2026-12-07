@@ -103,8 +103,22 @@
 % ------------------------------------------------------------------------------
 % math symbols
 \newcommand*{\imag}{\ensuremath{\mathbbmsl{i}}}  % alternatives: \Complex{I,J}, \ii, \jj, or \{i,j}math
-\newcommand*{\vect}[1]{\ensuremath{\bm{\mathrm{#1}}}}  % vector: bold-face upright; use upgreek macros for greek letters
-\newcommand*{\mat}[1]{\ensuremath{\vect{#1}}}          % matrix: same as vector
+\newcommand*{\vect}[1]{\ensuremath{\bm{\mathrm{#1}}}}            % vector: bold-face upright; use upgreek macros for greek letters
+\newcommand*{\mat}[1]{\ensuremath{\vect{#1}}}                    % matrix: same as vector
+\NewDocumentCommand{\identMat}{s}  % identity matrix
+{%
+  \IfBooleanTF{#1}%
+    {\ensuremath{\mat{I}}}%
+    {\identMatNoStar}%
+}
+\newcommand*{\identMatNoStar}[1]{\ensuremath{\mat{I}_{#1}}}  % identity matrix
+\NewDocumentCommand{\zeroMat}{s}  % zero matrix
+{%
+  \IfBooleanTF{#1}%
+    {\ensuremath{\mat{0}}}%
+    {\zeroMatNoStar}%
+}
+\newcommand*{\zeroMatNoStar}[2]{\ensuremath{\mat{0}^{#1 \times #2}}}  % zero matrix
 \newcommand*{\chisq}{\ensuremath{\chi^2}\xspace}
 % overwrite definition of \dif from commath package; add power as optional argument
 \renewcommand*{\dif}[1][]{\ifthenelse{\equal{#1}{}}{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}^{#1}}}
@@ -151,24 +165,24 @@
 \DeclareMathOperator{\trace}{Tr}
 \newcommand*{\tr}{\trace\!}  % trace
 \DeclareMathOperator{\rank}{rank}
-\newcommand*{\rk}{\rank\!}  % trace
+\newcommand*{\rk}{\rank\!}  % rank
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\exptValSym}{\mathbb{E}}             % expectation value
+\DeclareMathOperator{\exptValSym}{\mathbb{E}}           % expectation value
 \newcommand*{\exptVal}[2][]{\exptValSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\DeclareMathOperator{\exptValEstSym}{\mathbb{E}}          % estimate for expectation value
+\DeclareMathOperator{\exptValEstSym}{\hat{\mathbb{E}}}  % estimate for expectation value
 \newcommand*{\exptValEst}[2][]{\exptValEstSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\DeclareMathOperator{\varSym}{V}                 % variance
+\DeclareMathOperator{\varSym}{\mathbb{V}}               % variance
 \newcommand*{\var}[2][]{\varSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\DeclareMathOperator{\varEstSym}{\hat{V}}        % estimate for variance
+\DeclareMathOperator{\varEstSym}{\hat{\mathbb{V}}}      % estimate for variance
 \newcommand*{\varEst}[2][]{\varEstSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\DeclareMathOperator{\covSym}{cov}               % covariance
+\DeclareMathOperator{\covSym}{cov}                      % covariance
 \newcommand*{\cov}[2][]{\covSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\DeclareMathOperator{\covEstSym}{\widehat{cov}}  % estimate for covariance
+\DeclareMathOperator{\covEstSym}{\widehat{cov}}         % estimate for covariance
 \newcommand*{\covEst}[2][]{\covEstSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\newcommand*{\covMatSym}{\mat{V}}                % covariance matrix
+\newcommand*{\covMatSym}{\mat{V}}                       % covariance matrix
 \newcommand*{\covMat}[2][]{\covMatSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
-\newcommand*{\covMatEstSym}{\hat{\mat{V}}}       % estimate for covariance matrix
+\newcommand*{\covMatEstSym}{\hat{\mat{V}}}              % estimate for covariance matrix
 \newcommand*{\covMatEst}[2][]{\covMatEstSym\!\ifthenelse{\equal{#1}{}}{\sBrk{#2}}{\sBrk[#1]{#2}}}
 \DeclareMathOperator{\grad}{grad}       % gradient
 \newcommand*{\gradient}{\vec{\nabla}}
@@ -178,7 +192,9 @@
 \newcommand*{\mustBeEq}{\overset{!}{=}}
 \newcommand*{\mustNotBeEq}{\overset{!}{\neq}}
 \newcommand*{\equalUsing}[1]{\overset{\text{#1}}{=}}  % equal sign with overset text
+\newcommand*{\cequalUsing}[1]{\overset{\mathclap{\text{#1}}}{=}}  % equal sign with overset text
 \newcommand*{\equalUsingTwo}[2]{\overset{\text{#1}}{\underset{\text{#2}}{=}}}  % equal sign with over and underset text
+\newcommand*{\cequalUsingTwo}[2]{\overset{\mathclap{\text{#1}}}{\underset{\mathclap{\text{#2}}}{=}}}  % equal sign with over and underset text
 \newcommand{\simproptoimpl}[2]{%
   \mathrel{%
     \setbox0=\hbox{$#1\sim$}%

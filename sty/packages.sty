@@ -126,7 +126,7 @@
 %\RequirePackage{authblk}                        % package to typeset author and affiliation blocks
 %\RequirePackage{floatpag}                       % provides commands to apply different pagestyles to the full page floats; default page styles may need to be adjusted
 \RequirePackage[export]{adjustbox}               % macros for boxing and manipulating LaTeX content; "export" exports most keys to \includegraphics
-\RequirePackage[stable]{footmisc}               % allows footnotes in section headings
+% \RequirePackage[stable]{footmisc}               % allows footnotes in section headings % !!!NOTE!!! causes wrong cleveref footnote references
 \RequirePackage{cite}                           % compresses and sorts lists of numerical citations
 \RequirePackage{authblk}                        % package to prepare author and affiliation blocks
 \RequirePackage{siunitx}                        % typesets numbers and units properly with correct spacing
@@ -212,7 +212,7 @@
     % !!!NOTE!!! within captions one has to use \todoInl{some text} or \todo[inline]{some text}
     %
     % !!!NOTE!!! with RevTeX it is recommended to use \todoInl{}
-    % also in normal text, because otherwise LaTeX will throw strange
+    % also in normal text because otherwise LaTeX will throw strange
     % errors with too many \todo side notes around
     %
     % \missingfigure{some text} puts a warning sign with "some text"
@@ -279,10 +279,10 @@
   \fi
 \fi
 
+\RequirePackage{latexgit}  % used to inject repository information into the document
 \ifpackages@printGitInfo
   \RequirePackage{fancyhdr}  % used to redefine page headers and footers
   \RequirePackage{currfile}  % provides file name and path information of current input file
-  \RequirePackage{latexgit}  % used to inject repository information into the document
   % modify footer definition
   \AtBeginDocument{%
     \pagestyle{fancyplain}
